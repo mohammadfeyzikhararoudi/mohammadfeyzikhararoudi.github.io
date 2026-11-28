@@ -2,650 +2,457 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Research case study on optimal light sensor placement using Battle Royale Optimization and fuzzy logic control in smart buildings.">
-<title>Master's Research | Mohammad Feyzi Khararoudi</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Mohammad Feyzi">
+  <meta name="description" content="Research case study on optimal light sensor placement for energy efficiency and visual comfort in smart buildings.">
+  <title>Master's Research | Optimal Light Sensor Placement</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 25px 0;
+    }
+
+    .comparison {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .comparison th,
+    .comparison td {
+      padding: 13px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .comparison th {
+      color: var(--dark);
+      background: var(--light);
+      font-weight: 700;
+    }
+
+    .comparison tr.proposed {
+      background: #edf4f1;
+      font-weight: 600;
+    }
+
+    .comparison td.status-pass {
+      color: #27634d;
+      font-weight: 700;
+    }
+
+    .comparison td.status-fail {
+      color: #96533e;
+      font-weight: 600;
+    }
+
+    .small-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .formula {
+      background: var(--light);
+      border-left: 3px solid var(--accent);
+      padding: 16px 20px;
+      margin: 18px 0;
+      overflow-x: auto;
+    }
+
+    .coordinates {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px 25px;
+      margin-top: 18px;
+    }
+
+    .coordinate {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+
+    @media (max-width: 650px) {
+      .coordinates {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
 <header>
-<nav class="container nav">
-<a class="logo" href="index.html">MFK.</a>
-<div class="nav-links">
-<a href="index.html#about">About</a>
-<a href="index.html#research">Research</a>
-<a href="index.html#publications">Publications</a>
-<a href="index.html#contact">Contact</a>
-</div>
-</nav>
+  <nav class="container nav">
+    <a class="logo" href="index.html">MFK.</a>
+    <div class="nav-links">
+      <a href="index.html#research">Research</a>
+      <a href="index.html#publications">Publications</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </nav>
 </header>
 
 <main>
 
-<!-- HERO -->
-
 <section class="hero container">
-<p class="eyebrow">MASTER'S RESEARCH CASE STUDY</p>
+  <p class="eyebrow">MASTER'S RESEARCH</p>
 
-<h1>
-Optimal Light Sensor Placement<br>
-<span>in Smart Buildings</span>
-</h1>
+  <h1>Optimal Light Sensor<br><span>Placement in Smart Buildings</span></h1>
 
-<h2 class="subtitle">
-Energy Efficiency · Visual Comfort · Intelligent Lighting
-</h2>
+  <h2 class="subtitle">
+    Energy Efficiency · Visual Comfort · Intelligent Lighting Control
+  </h2>
 
-<p class="intro">
-An optimization-based approach to determining the
-number and location of light sensors in indoor
-lighting control systems, combining Battle Royale
-Optimization (BRO) with fuzzy logic control.
-</p>
+  <p class="intro">
+    This research investigates the optimal number and
+    placement of light sensors in an office lighting system
+    to reduce energy consumption while maintaining
+    illuminance and visual comfort requirements.
+  </p>
 
-<div class="actions">
-<a class="button"
-href="https://doi.org/10.1016/j.prime.2024.100681"
-target="_blank" rel="noopener">
-Read Published Paper
-</a>
-
-<a class="button outline" href="index.html">
-Back to Portfolio
-</a>
-</div>
+  <div class="actions">
+    <a class="button"
+       href="https://doi.org/10.1016/j.prime.2024.100681"
+       target="_blank" rel="noopener">
+      Read Published Paper
+    </a>
+    <a class="button outline" href="index.html">
+      Back to Portfolio
+    </a>
+  </div>
 </section>
 
-
-<!-- OVERVIEW -->
-
-<section class="section alt">
-<div class="container">
-
-<p class="eyebrow">01 / RESEARCH OVERVIEW</p>
-<h2>Research Background</h2>
-
-<p>
-Artificial lighting represents a significant part
-of building energy consumption. Appropriate
-placement of light sensors can improve the
-performance of automatic lighting control systems.
-</p>
-
-<p>
-This research proposes an optimization-based
-method for determining both the number and
-locations of light sensors while minimizing
-lighting energy consumption and maintaining
-visual comfort.
-</p>
-
-<p>
-The proposed method uses Battle Royale Optimization
-to solve the sensor placement problem and a
-Mamdani fuzzy logic controller to regulate
-LED luminaire dimming levels.
-</p>
-
-</div>
-</section>
-
-
-<!-- OBJECTIVES -->
 
 <section class="section container">
+  <p class="eyebrow">01 / RESEARCH OVERVIEW</p>
+  <h2>Research Objective</h2>
 
-<p class="eyebrow">02 / RESEARCH OBJECTIVES</p>
-<h2>Problem Formulation</h2>
+  <p>
+    The study addresses the placement of light sensors
+    in a smart office lighting system. The objective is
+    to determine the number and locations of sensors
+    that allow the lighting system to reduce LED dimming
+    levels while maintaining the required illuminance
+    and uniformity.
+  </p>
 
-<div class="grid">
-
-<article class="item">
-<span>01</span>
-<h3>Sensor Number</h3>
-<p>
-Determining the optimal number of light sensors
-to reduce equipment costs and system complexity.
-</p>
-</article>
-
-<article class="item">
-<span>02</span>
-<h3>Sensor Position</h3>
-<p>
-Identifying sensor locations based on
-illuminance measurements and optimized
-illuminance values in each control zone.
-</p>
-</article>
-
-<article class="item">
-<span>03</span>
-<h3>Energy Consumption</h3>
-<p>
-Minimizing average LED luminaire dimming levels
-to reduce lighting system power demand.
-</p>
-</article>
-
-<article class="item">
-<span>04</span>
-<h3>Visual Comfort</h3>
-<p>
-Maintaining average illuminance and uniformity
-according to EN12464-1 requirements.
-</p>
-</article>
-
-</div>
+  <p>
+    The proposed approach combines Battle Royale
+    Optimization (BRO) for sensor placement with
+    a fuzzy logic controller for adjusting LED luminaire
+    dimming levels.
+  </p>
 </section>
 
-
-<!-- EXPERIMENTAL ENVIRONMENT -->
 
 <section class="section alt">
-<div class="container">
+  <div class="container">
+    <p class="eyebrow">02 / CASE STUDY</p>
+    <h2>Office Room Configuration</h2>
 
-<p class="eyebrow">03 / EXPERIMENTAL ENVIRONMENT</p>
-<h2>Office Room Model</h2>
+    <div class="grid">
+      <article class="item">
+        <span>ROOM DIMENSIONS</span>
+        <h3>20 × 8 × 2.7 m</h3>
+        <p>Office room used in the simulation study.</p>
+      </article>
 
-<p>
-The proposed approach was evaluated using an
-office room model with the following characteristics:
-</p>
+      <article class="item">
+        <span>LIGHTING SYSTEM</span>
+        <h3>35 LED Luminaires</h3>
+        <p>Each luminaire rated at 34 W and 3,500 lm.</p>
+      </article>
 
-<div class="grid">
+      <article class="item">
+        <span>INSTALLED POWER</span>
+        <h3>1.19 kW</h3>
+        <p>Total installed lighting power.</p>
+      </article>
 
-<article class="item">
-<span>ROOM DIMENSIONS</span>
-<h3>20 × 8 × 2.7 m</h3>
-<p>Length, width and height.</p>
-</article>
-
-<article class="item">
-<span>LIGHTING SYSTEM</span>
-<h3>35 LED Luminaires</h3>
-<p>Each luminaire: 3500 lm and 34 W.</p>
-</article>
-
-<article class="item">
-<span>BASELINE POWER</span>
-<h3>1.19 kW</h3>
-<p>Total installed lighting power.</p>
-</article>
-
-<article class="item">
-<span>MEASUREMENT GRID</span>
-<h3>0.3 × 0.3 m</h3>
-<p>Illuminance measurement grid resolution.</p>
-</article>
-
-</div>
-
-<p>
-DIALux was used to determine illuminance
-distribution on the working plane. The initial
-average illuminance was 635 lux, with a uniformity
-of 0.72.
-</p>
-
-</div>
+      <article class="item">
+        <span>MEASUREMENT GRID</span>
+        <h3>0.3 × 0.3 m</h3>
+        <p>Grid spacing used for illuminance assessment.</p>
+      </article>
+    </div>
+  </div>
 </section>
 
-
-<!-- OPTIMIZATION MODEL -->
 
 <section class="section container">
+  <p class="eyebrow">03 / OPTIMIZATION METHOD</p>
+  <h2>Battle Royale Optimization</h2>
 
-<p class="eyebrow">04 / OPTIMIZATION MODEL</p>
-<h2>Objective Function and Constraints</h2>
+  <p>
+    Battle Royale Optimization was used to determine
+    the number and locations of light sensors.
+    The optimization process evaluates candidate
+    sensor configurations against the lighting
+    performance requirements.
+  </p>
 
-<h3>Objective Function</h3>
+  <h3>Optimization settings</h3>
 
-<p>
-The optimization problem aims to minimize the
-average dimming level of LED luminaires.
-</p>
+  <div class="skills">
+    <p><strong>Algorithm:</strong> Battle Royale Optimization (BRO)</p>
+    <p><strong>Population:</strong> 20 particles</p>
+    <p><strong>Iterations:</strong> 100</p>
+    <p><strong>Damage threshold:</strong> 4</p>
+  </div>
 
-<p>
-The objective function is expressed as:
-</p>
+  <h3>Objective and constraints</h3>
 
-<p><strong>Minimize:</strong></p>
+  <p>
+    The optimization aims to minimize the average
+    dimming level while satisfying the maintained
+    illuminance and uniformity requirements.
+  </p>
 
-<p>
-f(d) = d̄ = (1/N) Σ dᵢ
-</p>
-
-<p>
-where dᵢ represents the dimming level of the
-luminaire in the i-th control zone and N is
-the number of sensors or control zones.
-</p>
-
-<h3>Illuminance Constraints</h3>
-
-<p>
-The optimization problem considers the following
-illuminance-based constraints:
-</p>
-
-<ul>
-<li>Average maintained illuminance: E ≥ 500 lux.</li>
-<li>Illuminance uniformity: U₀ ≥ 0.6.</li>
-<li>LED dimming limits: Dmin ≤ dᵢ ≤ Dmax.</li>
-<li>Control-zone illuminance limits.</li>
-</ul>
-
-<p>
-The illuminance requirements are based on
-European Standard EN12464-1.
-</p>
-
-<h3>Optimal Sensor Location</h3>
-
-<p>
-After optimization, sensor positions are determined
-by minimizing the absolute deviation between the
-optimized illuminance value of each zone and
-the corresponding value in the illuminance
-center grid matrix.
-</p>
-
-<p>
-Popt,i = min |ΔEᵢ|
-</p>
-
+  <div class="formula">
+    <p><strong>Maintained average illuminance:</strong> E ≥ 500 lux</p>
+    <p><strong>Illuminance uniformity:</strong> U₀ ≥ 0.6</p>
+  </div>
 </section>
 
-
-<!-- BRO -->
 
 <section class="section alt">
-<div class="container">
+  <div class="container">
+    <p class="eyebrow">04 / CONTROL STRATEGY</p>
+    <h2>Fuzzy Logic Lighting Control</h2>
 
-<p class="eyebrow">05 / OPTIMIZATION ALGORITHM</p>
-<h2>Battle Royale Optimization (BRO)</h2>
+    <p>
+      A Mamdani fuzzy inference system was used
+      to determine the dimming settings of LED
+      luminaires based on illuminance measurements.
+    </p>
 
-<p>
-Battle Royale Optimization is a population-based
-stochastic optimization algorithm. In this
-approach, each candidate solution is represented
-as a soldier or player within the search space.
-</p>
+    <h3>Controller characteristics</h3>
+    <ul>
+      <li>Mamdani-type fuzzy inference system.</li>
+      <li>Centroid method for defuzzification.</li>
+      <li>Illuminance input membership functions: Low, Average and High.</li>
+      <li>Dimming output membership functions: Low, Average and High.</li>
+    </ul>
 
-<p>
-The algorithm uses interactions between nearby
-solutions, damage accumulation, relocation
-toward the best solution and random respawning
-to balance exploration and exploitation.
-</p>
-
-<h3>Algorithm Parameters</h3>
-
-<div class="grid">
-
-<article class="item">
-<span>POPULATION</span>
-<h3>20</h3>
-<p>Number of particles.</p>
-</article>
-
-<article class="item">
-<span>ITERATIONS</span>
-<h3>100</h3>
-<p>Maximum iterations.</p>
-</article>
-
-<article class="item">
-<span>DAMAGE THRESHOLD</span>
-<h3>4</h3>
-<p>Damage level threshold.</p>
-</article>
-
-</div>
-
-<h3>Optimization Workflow</h3>
-
-<ol>
-<li>Initialize algorithm parameters and population.</li>
-<li>Generate candidate solutions.</li>
-<li>Evaluate illuminance and optimization constraints.</li>
-<li>Compare each soldier with its nearest opponent.</li>
-<li>Update damaged solutions through relocation.</li>
-<li>Respawn solutions when the damage threshold is exceeded.</li>
-<li>Update the best solution and reduce the search space.</li>
-<li>Repeat until the termination criterion is satisfied.</li>
-</ol>
-
-</div>
+    <p>
+      The control logic adjusts dimming according
+      to measured illuminance: lower illuminance
+      calls for higher dimming output, while higher
+      illuminance allows lower dimming output.
+    </p>
+  </div>
 </section>
 
-
-<!-- FUZZY CONTROLLER -->
 
 <section class="section container">
+  <p class="eyebrow">05 / OPTIMAL SENSOR CONFIGURATION</p>
+  <h2>Sensor Locations</h2>
 
-<p class="eyebrow">06 / LIGHTING CONTROL</p>
-<h2>Fuzzy Logic Controller</h2>
+  <p>
+    The proposed optimization identified five sensors
+    as the optimal configuration for the office case study.
+    Their reported coordinates are:
+  </p>
 
-<p>
-A fuzzy logic controller (FLC) was developed
-to regulate LED luminaire dimming levels
-according to illuminance measurements obtained
-from the light sensors.
-</p>
-
-<p>
-The controller uses a Mamdani inference engine
-and a center-of-gravity (centroid) defuzzification
-method. The implementation was developed
-using MATLAB.
-</p>
-
-<h3>Controller Structure</h3>
-
-<p>
-The controller includes four main components:
-</p>
-
-<ul>
-<li>Fuzzification</li>
-<li>Fuzzy rule base</li>
-<li>Inference engine</li>
-<li>Defuzzification</li>
-</ul>
-
-<h3>Fuzzy Membership Functions</h3>
-
-<p>
-The input illuminance measurements are classified
-into three membership functions:
-Low (L), Average (A), and High (H).
-</p>
-
-<p>
-The output dimming levels are also classified
-into Low, Average, and High membership functions.
-</p>
-
-<h3>Fuzzy Rules</h3>
-
-<div class="publication">
-<p><strong>Rule 1:</strong> IF x is Low THEN y is High.</p>
-<p><strong>Rule 2:</strong> IF x is Average THEN y is Average.</p>
-<p><strong>Rule 3:</strong> IF x is High THEN y is Low.</p>
-</div>
-
-<p>
-These rules determine the dimming response
-according to the illuminance measurements
-and the maintained illuminance reference.
-</p>
-
+  <div class="coordinates">
+    <div class="coordinate"><strong>Zone 1:</strong> (5.23, 1.54) m</div>
+    <div class="coordinate"><strong>Zone 2:</strong> (8.07, 0.95) m</div>
+    <div class="coordinate"><strong>Zone 3:</strong> (9.55, 1.53) m</div>
+    <div class="coordinate"><strong>Zone 4:</strong> (13.43, 7.74) m</div>
+    <div class="coordinate"><strong>Zone 5:</strong> (16.89, 6.55) m</div>
+  </div>
 </section>
 
-
-<!-- SENSOR POSITIONS -->
 
 <section class="section alt">
-<div class="container">
+  <div class="container">
+    <p class="eyebrow">06 / RESULTS</p>
+    <h2>Comparison with Alternative Methods</h2>
 
-<p class="eyebrow">07 / OPTIMAL SENSOR LOCATIONS</p>
-<h2>Sensor Placement Results</h2>
+    <p>
+      The following table reproduces the comparison
+      reported in Table 5 of the published paper.
+      Average illuminance and uniformity are shown
+      separately because both are relevant to the
+      lighting criteria used in the study.
+    </p>
 
-<p>
-The proposed method identified five control
-zones as the optimal configuration in the
-investigated office room.
-</p>
+    <div class="table-wrap">
+      <table class="comparison">
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Sensors</th>
+            <th>Power (kW)</th>
+            <th>Average illuminance (lux)</th>
+            <th>Uniformity U₀</th>
+            <th>Meets EN 12464-1</th>
+            <th>Energy savings</th>
+          </tr>
+        </thead>
 
-<div class="publication">
+        <tbody>
+          <tr>
+            <td>Single-sensor</td>
+            <td>1</td>
+            <td>0.616</td>
+            <td>330</td>
+            <td>0.66</td>
+            <td class="status-fail">No — E &lt; 500 lux</td>
+            <td>—</td>
+          </tr>
 
-<h3>Optimal Sensor Coordinates</h3>
+          <tr>
+            <td>Multi-sensor</td>
+            <td>35</td>
+            <td>0.658</td>
+            <td>350</td>
+            <td>0.65</td>
+            <td class="status-fail">No — E &lt; 500 lux</td>
+            <td>—</td>
+          </tr>
 
-<p>Zone 1: (5.23, 1.54) m</p>
-<p>Zone 2: (8.07, 0.95) m</p>
-<p>Zone 3: (9.55, 1.53) m</p>
-<p>Zone 4: (13.43, 7.74) m</p>
-<p>Zone 5: (16.89, 6.55) m</p>
+          <tr>
+            <td>Zone's middle</td>
+            <td>5</td>
+            <td>0.671</td>
+            <td>371</td>
+            <td>0.74</td>
+            <td class="status-fail">No — E &lt; 500 lux</td>
+            <td>—</td>
+          </tr>
 
-</div>
+          <tr>
+            <td>Mathematical function</td>
+            <td>5</td>
+            <td>0.752</td>
+            <td>420</td>
+            <td>0.63</td>
+            <td class="status-fail">No — E &lt; 500 lux</td>
+            <td>—</td>
+          </tr>
 
-<p>
-These coordinates are reported in the original
-paper's sensor placement results.
-</p>
+          <tr>
+            <td>Zigzag</td>
+            <td>5</td>
+            <td>1.000</td>
+            <td>538</td>
+            <td>0.71</td>
+            <td class="status-pass">Yes</td>
+            <td>16%</td>
+          </tr>
 
-</div>
+          <tr>
+            <td>OLSPM-PSO</td>
+            <td>5</td>
+            <td>0.899</td>
+            <td>518</td>
+            <td>0.60</td>
+            <td class="status-pass">Yes</td>
+            <td>24.5%</td>
+          </tr>
+
+          <tr class="proposed">
+            <td>Proposed BRO method</td>
+            <td>5</td>
+            <td>0.823</td>
+            <td>555</td>
+            <td>0.60</td>
+            <td class="status-pass">Yes</td>
+            <td>30.8%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="small-note">
+      Note: The first four methods do not meet the average
+      illuminance requirement of 500 lux. Their lower
+      power consumption should not be interpreted as
+      compliant energy savings. The paper reports no
+      energy-savings percentage for these non-compliant
+      configurations.
+    </p>
+
+    <h3>Key findings</h3>
+    <ul>
+      <li>
+        The proposed method achieved an average illuminance
+        of 555 lux and a uniformity value of 0.60.
+      </li>
+      <li>
+        The five-sensor BRO configuration achieved
+        30.8% lighting energy savings.
+      </li>
+      <li>
+        Among the compared compliant methods, the proposed
+        method reported the highest energy savings.
+      </li>
+    </ul>
+  </div>
 </section>
 
-
-<!-- RESULTS -->
 
 <section class="section container">
+  <p class="eyebrow">07 / PUBLICATION</p>
+  <h2>Published Research</h2>
 
-<p class="eyebrow">08 / SIMULATION RESULTS</p>
-<h2>Performance Evaluation</h2>
+  <article class="publication">
+    <p class="tag">e-PRIME · 2024</p>
 
-<p>
-The proposed method was compared with alternative
-sensor placement approaches using the fuzzy
-logic lighting controller.
-</p>
+    <h3>
+      Optimal placement of light sensor for improving
+      energy efficiency and visual comfort in smart buildings
+    </h3>
 
-<div class="grid">
+    <p><strong>Mohammad Feyzi</strong>, Hamed Mojallali</p>
 
-<article class="item">
-<span>ENERGY SAVINGS</span>
-<h3>30.8%</h3>
-<p>Compared with the baseline lighting demand.</p>
-</article>
+    <p>
+      e-Prime – Advances in Electrical Engineering,
+      Electronics and Energy, Volume 9, Article 100681, 2024.
+    </p>
 
-<article class="item">
-<span>OPTIMAL SENSORS</span>
-<h3>5</h3>
-<p>Number of sensors in the proposed configuration.</p>
-</article>
+    <p>
+      DOI:
+      <a href="https://doi.org/10.1016/j.prime.2024.100681"
+         target="_blank" rel="noopener">
+        10.1016/j.prime.2024.100681
+      </a>
+    </p>
 
-<article class="item">
-<span>AVERAGE ILLUMINANCE</span>
-<h3>555 lux</h3>
-<p>Final average illuminance.</p>
-</article>
+    <a href="https://www.sciencedirect.com/science/article/pii/S2772671124002614"
+       target="_blank" rel="noopener">
+      Read Full Paper →
+    </a>
+  </article>
 
-<article class="item">
-<span>ILLUMINANCE UNIFORMITY</span>
-<h3>0.60</h3>
-<p>Meets the specified minimum criterion.</p>
-</article>
-
-</div>
-
-<h3>Comparison with Alternative Methods</h3>
-
-<div style="overflow-x:auto;">
-<table style="width:100%;border-collapse:collapse;text-align:left;">
-<thead>
-<tr style="border-bottom:2px solid #37636a;">
-<th style="padding:10px;">Method</th>
-<th style="padding:10px;">Sensors</th>
-<th style="padding:10px;">Energy Savings</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="padding:10px;">Single-sensor</td>
-<td style="padding:10px;">1</td>
-<td style="padding:10px;">0%</td>
-</tr>
-<tr>
-<td style="padding:10px;">Multi-sensor</td>
-<td style="padding:10px;">35</td>
-<td style="padding:10px;">0%</td>
-</tr>
-<tr>
-<td style="padding:10px;">Zone's middle</td>
-<td style="padding:10px;">5</td>
-<td style="padding:10px;">0%</td>
-</tr>
-<tr>
-<td style="padding:10px;">Mathematical function</td>
-<td style="padding:10px;">5</td>
-<td style="padding:10px;">0%</td>
-</tr>
-<tr>
-<td style="padding:10px;">Zigzag</td>
-<td style="padding:10px;">5</td>
-<td style="padding:10px;">16%</td>
-</tr>
-<tr>
-<td style="padding:10px;">OLSPM-PSO</td>
-<td style="padding:10px;">5</td>
-<td style="padding:10px;">24.5%</td>
-</tr>
-<tr style="font-weight:bold;background:#edf2f1;">
-<td style="padding:10px;">Proposed BRO Method</td>
-<td style="padding:10px;">5</td>
-<td style="padding:10px;">30.8%</td>
-</tr>
-</tbody>
-</table>
-</div>
-
-<p>
-The proposed approach achieved the highest
-energy savings among the compared methods
-while satisfying the average illuminance
-and uniformity requirements.
-</p>
-
-</section>
-
-
-<!-- CONCLUSION -->
-
-<section class="section alt">
-<div class="container">
-
-<p class="eyebrow">09 / CONCLUSION</p>
-<h2>Research Conclusions</h2>
-
-<p>
-The research demonstrates the effectiveness
-of combining optimization-based sensor placement
-with fuzzy logic lighting control.
-</p>
-
-<p>
-The proposed BRO-based approach determines
-both the number and locations of light sensors,
-reducing lighting energy consumption while
-maintaining illuminance-based visual comfort
-requirements.
-</p>
-
-<p>
-The study also highlights the importance of
-sensor configuration in the energy performance
-and visual comfort of smart building lighting
-systems.
-</p>
-
-<h3>Future Research Directions</h3>
-
-<p>
-The original paper identifies the integration
-of illuminance index and color temperature
-as potential directions for further research
-toward more comprehensive visual comfort
-and energy performance assessment.
-</p>
-
-</div>
-</section>
-
-
-<!-- PUBLICATION -->
-
-<section class="section container">
-
-<p class="eyebrow">10 / PUBLICATION</p>
-<h2>Published Journal Article</h2>
-
-<article class="publication">
-
-<p class="tag">2024 · ELSEVIER · OPEN ACCESS</p>
-
-<h3>
-Optimal placement of light sensor for improving
-energy efficiency and visual comfort in smart buildings
-</h3>
-
-<p>
-<strong>Mohammad Feyzi</strong>, Hamed Mojallali
-</p>
-
-<p>
-e-Prime - Advances in Electrical Engineering,
-Electronics and Energy, Volume 9, Article 100681.
-</p>
-
-<p>
-DOI:
-<a href="https://doi.org/10.1016/j.prime.2024.100681">
-10.1016/j.prime.2024.100681
-</a>
-</p>
-
-<a href="https://www.sciencedirect.com/science/article/pii/S2772671124002614"
-target="_blank" rel="noopener">
-Read Full Article on ScienceDirect →
-</a>
-
-</article>
-
-</section>
-
-
-<!-- CONTACT -->
-
-<section class="section alt">
-<div class="container">
-
-<p class="eyebrow">11 / CONTACT</p>
-<h2>Research Collaboration</h2>
-
-<p>
-For academic discussions and research collaboration
-in smart buildings, building energy optimization
-and intelligent control, please visit my main
-academic portfolio.
-</p>
-
-<a class="button" href="index.html">
-Main Research Portfolio
-</a>
-
-</div>
+  <a class="back-link" href="index.html">
+    ← Back to Academic Portfolio
+  </a>
 </section>
 
 </main>
 
 <footer>
-<p>
-© <span id="year"></span>
-Mohammad Feyzi Khararoudi
-</p>
-<p>Master's Research Case Study</p>
+  <p>© <span id="year"></span> Mohammad Feyzi Khararoudi</p>
+  <p>Master's Research | Smart Building Energy Optimization</p>
 </footer>
 
 <script>
-document.getElementById("year").textContent =
-new Date().getFullYear();
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
 </script>
 
 </body>
