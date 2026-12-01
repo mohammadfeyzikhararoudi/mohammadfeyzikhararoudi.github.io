@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Mohammad Feyzi Khararoudi">
-  <meta name="description" content="Academic projects in thermal system identification, state-space modeling, ARMAX, nonlinear system identification, and time-series forecasting.">
+  <meta name="description" content="Academic projects in thermal system identification, nonlinear modeling, and time-series forecasting.">
   <title>System Identification and Data-Driven Modeling | Mohammad Feyzi</title>
 
   <link rel="stylesheet" href="style.css">
@@ -33,16 +33,17 @@
 <section class="hero container">
   <p class="eyebrow">ACADEMIC PROJECTS</p>
 
-  <h1>System Identification<br><span>& Data-Driven Modeling</span></h1>
+  <h1>System Identification<br><span>&amp; Data-Driven Modeling</span></h1>
 
   <h2 class="subtitle">
-    Thermal Systems · State-Space Modeling · Nonlinear System Identification
+    Thermal Systems · Nonlinear Modeling · Time-Series Forecasting
   </h2>
 
   <p class="intro">
-    Academic projects focused on identifying dynamic systems
-    from input-output data, developing mathematical models,
-    and evaluating their ability to represent real system behavior.
+    Academic projects involving experimental system identification,
+    nonlinear data-driven modeling, and time-series forecasting.
+    These studies focused on developing mathematical models
+    from input-output data and analyzing dynamic system behavior.
   </p>
 </section>
 
@@ -53,24 +54,22 @@
   <h2>Project Overview</h2>
 
   <p>
-    My academic work in system identification involved developing
-    mathematical models of dynamic systems using measured
+    My academic work in system identification covered several
+    approaches to modeling dynamic systems using measured
     input-output data. The main project focused on identifying
-    a real thermal system through experimental data and comparing
-    two black-box modeling approaches.
+    a real thermal system and comparing state-space and
+    input-output modeling approaches.
   </p>
 
   <p>
-    The study included data analysis, preprocessing, model
-    estimation, and validation. Additional academic projects
-    explored nonlinear input-output modeling and time-series
-    forecasting.
+    Additional projects explored nonlinear system identification
+    and time-series prediction using data-driven methods.
   </p>
 </section>
 
 
-<!-- MAIN PROJECT -->
-<section class="section alt">
+<!-- THERMAL SYSTEM -->
+<section class="section alt" id="thermal-system">
   <div class="container">
 
     <p class="eyebrow">02 / MAIN PROJECT</p>
@@ -116,15 +115,15 @@
     <h3>Data Analysis and Preprocessing</h3>
 
     <p>
-      The measured input and output signals were first examined
+      The measured input and output signals were examined
       in the time and frequency domains. The analysis indicated
       the presence of noise, particularly at higher frequencies.
     </p>
 
     <p>
-      Mean removal was then applied to the experimental data
-      before model estimation. This preprocessing step was used
-      to prepare the signals for system identification.
+      Mean removal was applied to the experimental data
+      before model estimation to prepare the signals
+      for system identification.
     </p>
 
   </div>
@@ -141,17 +140,16 @@
 
     <p>
       The first model was estimated using the 4SID subspace
-      identification method. This approach was used to obtain
-      a state-space representation directly from the measured
-      input-output data.
+      identification method to obtain a state-space representation
+      directly from the measured input-output data.
     </p>
 
     <p>
-      Based on the singular-value analysis, a fourth-order
+      Based on singular-value analysis, a fourth-order
       state-space model was selected. The estimated model
-      was subsequently examined through its step response,
-      frequency response, pole-zero locations, residual analysis,
-      and comparison with the measured output.
+      was examined through its step response, frequency response,
+      pole-zero locations, residual analysis, and comparison
+      with the measured output.
     </p>
   </article>
 
@@ -209,14 +207,12 @@
     </div>
 
     <p>
-      The validation process also included examining the
+      The validation process also included examining
       pole-zero locations, residual autocorrelation,
       input-residual cross-correlation, and frequency responses.
       The report indicated that both models provided a suitable
       representation of the measured system behavior.
     </p>
-
-    <h3>Comparison of Identified Models</h3>
 
     <p>
       Both approaches achieved very similar fit values.
@@ -228,60 +224,74 @@
 </section>
 
 
-<!-- OTHER PROJECTS -->
-<section class="section container">
-  <p class="eyebrow">05 / OTHER ACADEMIC PROJECTS</p>
-  <h2>Additional Modeling Work</h2>
+<!-- NONLINEAR MODELING -->
+<section class="section container" id="nonlinear-modeling">
+  <p class="eyebrow">05 / NONLINEAR SYSTEM IDENTIFICATION</p>
+  <h2>Nonlinear System Identification</h2>
 
-  <article class="project">
-    <p class="tag">NONLINEAR SYSTEM IDENTIFICATION</p>
+  <p>
+    This academic project explored nonlinear input-output
+    modeling using NARX (Nonlinear AutoRegressive with
+    eXogenous inputs), k-Nearest Neighbors (k-NN), and
+    Support Vector Regression (SVR).
+  </p>
 
-    <h3>Data-Driven Nonlinear System Identification</h3>
+  <p>
+    These approaches were studied as data-driven methods
+    for representing nonlinear relationships in dynamic systems.
+  </p>
 
-    <p>
-      Academic work exploring nonlinear input-output modeling
-      using NARX (Nonlinear AutoRegressive with eXogenous inputs),
-      k-Nearest Neighbors (k-NN), and Support Vector Regression (SVR).
-    </p>
-  </article>
-
-  <article class="project">
-    <p class="tag">TIME-SERIES FORECASTING</p>
-
-    <h3>Nearest-Neighbor Clustering for Mackey–Glass Forecasting</h3>
-
-    <p>
-      Academic work on nonlinear time-series prediction,
-      using nearest-neighbor clustering to investigate
-      the forecasting behavior of the Mackey–Glass system.
-    </p>
-  </article>
+  <div class="tags">
+    <span>NARX</span>
+    <span>k-NN</span>
+    <span>SVR</span>
+    <span>Nonlinear Modeling</span>
+  </div>
 </section>
 
 
-<!-- TOOLS -->
-<section class="section alt">
+<!-- TIME SERIES -->
+<section class="section alt" id="time-series-forecasting">
   <div class="container">
 
-    <p class="eyebrow">06 / TECHNICAL TOOLS</p>
-    <h2>Tools and Skills</h2>
+    <p class="eyebrow">06 / TIME-SERIES FORECASTING</p>
+    <h2>Nearest-Neighbor Clustering for Mackey–Glass Forecasting</h2>
 
-    <div class="skills">
-      <p><strong>Programming and Analysis:</strong> MATLAB, Python</p>
-      <p><strong>System Identification:</strong> 4SID, ARMAX, NARX</p>
-      <p><strong>Nonlinear Modeling:</strong> k-NN, SVR</p>
-      <p><strong>Data Analysis:</strong> Time-Domain and Frequency-Domain Analysis</p>
-      <p><strong>Model Validation:</strong> Residual Analysis, Pole-Zero Analysis, Model Fit</p>
-      <p><strong>Applications:</strong> Thermal Systems and Time-Series Forecasting</p>
+    <p>
+      This academic project investigated nonlinear time-series
+      prediction using nearest-neighbor clustering, with the
+      Mackey–Glass system as the forecasting case study.
+    </p>
+
+    <div class="tags">
+      <span>Mackey–Glass</span>
+      <span>Nearest-Neighbor Clustering</span>
+      <span>Forecasting</span>
     </div>
 
   </div>
 </section>
 
 
+<!-- TECHNICAL TOOLS -->
+<section class="section container">
+  <p class="eyebrow">07 / TECHNICAL TOOLS</p>
+  <h2>Tools and Skills</h2>
+
+  <div class="skills">
+    <p><strong>Programming and Analysis:</strong> MATLAB, Python</p>
+    <p><strong>System Identification:</strong> 4SID, ARMAX, NARX</p>
+    <p><strong>Nonlinear Modeling:</strong> k-NN, SVR</p>
+    <p><strong>Data Analysis:</strong> Time-Domain and Frequency-Domain Analysis</p>
+    <p><strong>Model Validation:</strong> Residual Analysis, Pole-Zero Analysis, Model Fit</p>
+    <p><strong>Applications:</strong> Thermal Systems and Time-Series Forecasting</p>
+  </div>
+</section>
+
+
 <!-- RESEARCH CONNECTION -->
 <section class="section container">
-  <p class="eyebrow">07 / RESEARCH CONNECTION</p>
+  <p class="eyebrow">08 / RESEARCH CONNECTION</p>
   <h2>Relevance to Building Energy Modeling</h2>
 
   <p>
