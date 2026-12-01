@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,316 +6,64 @@
   <meta name="description" content="Robust control design using H2 synthesis and closed-loop simulation in standard M-K configuration.">
   <title>Robust Control Design Using H2 Synthesis | Mohammad Feyzi</title>
   <link rel="stylesheet" href="style.css">
-
   <style>
-    .project-page {
-      max-width: 1050px;
-      margin: 0 auto;
-      padding: 48px 24px 80px;
-    }
-
-    .project-hero {
-      padding: 48px 0 36px;
-      border-bottom: 1px solid var(--border-color, #ddd);
-      margin-bottom: 42px;
-    }
-
-    .project-label {
-      font-size: 0.82rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      opacity: 0.65;
-      margin-bottom: 16px;
-    }
-
-    .project-hero h1 {
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      line-height: 1.15;
-      margin: 0 0 18px;
-    }
-
-    .project-subtitle {
-      max-width: 760px;
-      font-size: 1.08rem;
-      line-height: 1.75;
-      opacity: 0.8;
-    }
-
-    .project-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 28px;
-      margin-top: 26px;
-      font-size: 0.9rem;
-      opacity: 0.75;
-    }
-
-    .project-section {
-      margin: 46px 0;
-    }
-
-    .project-section h2 {
-      font-size: 1.55rem;
-      margin-bottom: 18px;
-    }
-
-    .project-section h3 {
-      font-size: 1.12rem;
-      margin: 26px 0 12px;
-    }
-
-    .project-section p,
-    .project-section li {
-      line-height: 1.8;
-    }
-
-    .project-section ul {
-      padding-left: 22px;
-    }
-
-    .equation {
-      overflow-x: auto;
-      padding: 20px 22px;
-      margin: 20px 0;
-      border: 1px solid var(--border-color, #ddd);
-      border-radius: 10px;
-      background: var(--card-background, rgba(128,128,128,0.06));
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.08rem;
-      line-height: 1.9;
-      text-align: center;
-    }
-
-    .figure-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
-      margin-top: 24px;
-    }
-
-    .figure-card {
-      min-width: 0;
-      padding: 14px;
-      border: 1px solid var(--border-color, #ddd);
-      border-radius: 12px;
-      background: var(--card-background, transparent);
-    }
-
-    .figure-card img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 6px;
-    }
-
-    .figure-card figcaption {
-      font-size: 0.9rem;
-      line-height: 1.6;
-      margin-top: 12px;
-      opacity: 0.78;
-    }
-
-    .wide-figure {
-      margin: 24px 0;
-      padding: 14px;
-      border: 1px solid var(--border-color, #ddd);
-      border-radius: 12px;
-    }
-
-    .wide-figure img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 6px;
-    }
-
-    .wide-figure figcaption {
-      font-size: 0.9rem;
-      line-height: 1.6;
-      margin-top: 12px;
-      opacity: 0.78;
-    }
-
-    .parameter-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 20px 0;
-      font-size: 0.95rem;
-    }
-
-    .parameter-table th,
-    .parameter-table td {
-      text-align: left;
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border-color, #ddd);
-    }
-
-    .parameter-table th {
-      font-weight: 600;
-    }
-
-    .code-panel {
-      overflow-x: auto;
-      padding: 20px;
-      border-radius: 10px;
-      background: #17191f;
-      color: #e7e9ee;
-      margin: 20px 0;
-    }
-
-    .code-panel pre {
-      margin: 0;
-      white-space: pre;
-      font-size: 0.88rem;
-      line-height: 1.7;
-    }
-
-    .project-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 22px;
-    }
-
-    .project-links a {
-      display: inline-block;
-      padding: 10px 16px;
-      border: 1px solid var(--border-color, #aaa);
-      border-radius: 8px;
-      text-decoration: none;
-    }
-
-    .project-links a:hover {
-      opacity: 0.7;
-    }
-
-    .back-link {
-      display: inline-block;
-      margin-top: 40px;
-      text-decoration: none;
-      opacity: 0.75;
-    }
-
-    @media (max-width: 700px) {
-      .project-page {
-        padding: 28px 18px 60px;
-      }
-
-      .figure-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .project-hero {
-        padding-top: 28px;
-      }
-    }
+    .project-page{max-width:1050px;margin:0 auto;padding:48px 24px 80px}
+    .project-hero{padding:48px 0 36px;border-bottom:1px solid var(--border-color,#ddd);margin-bottom:42px}
+    .project-label{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;opacity:.65;margin-bottom:16px}
+    .project-hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:0 0 18px}
+    .project-subtitle{max-width:760px;font-size:1.08rem;line-height:1.75;opacity:.8}
+    .project-meta{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:26px;font-size:.9rem;opacity:.75}
+    .project-section{margin:46px 0}
+    .project-section h2{font-size:1.55rem;margin-bottom:18px}
+    .project-section h3{font-size:1.12rem;margin:26px 0 12px}
+    .project-section p,.project-section li{line-height:1.8}
+    .project-section ul{padding-left:22px}
+    .equation{overflow-x:auto;padding:20px 22px;margin:20px 0;border:1px solid var(--border-color,#ddd);border-radius:10px;background:var(--card-background,rgba(128,128,128,.06));font-family:Georgia,"Times New Roman",serif;font-size:1.08rem;line-height:1.9;text-align:center}
+    .figure-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:24px}
+    .figure-card{min-width:0;padding:14px;border:1px solid var(--border-color,#ddd);border-radius:12px;background:var(--card-background,transparent)}
+    .figure-card img{display:block;width:100%;height:auto;border-radius:6px}
+    .figure-card figcaption,.wide-figure figcaption{font-size:.9rem;line-height:1.6;margin-top:12px;opacity:.78}
+    .wide-figure{margin:24px 0;padding:14px;border:1px solid var(--border-color,#ddd);border-radius:12px}
+    .wide-figure img{width:100%;height:auto;display:block;border-radius:6px}
+    .parameter-table{width:100%;border-collapse:collapse;margin:20px 0;font-size:.95rem}
+    .parameter-table th,.parameter-table td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--border-color,#ddd)}
+    .parameter-table th{font-weight:600}
+    .code-panel{overflow-x:auto;padding:20px;border-radius:10px;background:#17191f;color:#e7e9ee;margin:20px 0}
+    .code-panel pre{margin:0;white-space:pre;font-size:.88rem;line-height:1.7}
+    .back-link{display:inline-block;margin-top:40px;text-decoration:none;opacity:.75}
+    @media(max-width:700px){.project-page{padding:28px 18px 60px}.figure-grid{grid-template-columns:1fr}.project-hero{padding-top:28px}}
   </style>
 </head>
-
 <body>
-
 <main class="project-page">
-
-  <!-- HERO -->
   <header class="project-hero">
     <div class="project-label">Control Engineering / Robust Control</div>
-
     <h1>Robust Control Design Using H₂ Synthesis</h1>
-
-    <p class="project-subtitle">
-      Design of an H₂ controller and closed-loop simulation of a feedback
-      control system in the standard M-K configuration, using MATLAB and Simulink.
-    </p>
-
-    <div class="project-meta">
-      <span>Course Project</span>
-      <span>MATLAB</span>
-      <span>Simulink</span>
-      <span>H₂ Control Synthesis</span>
-    </div>
+    <p class="project-subtitle">Design of an H₂ controller and closed-loop simulation of a feedback control system in the standard M-K configuration, using MATLAB and Simulink.</p>
+    <div class="project-meta"><span>Course Project</span><span>MATLAB</span><span>Simulink</span><span>H₂ Control Synthesis</span></div>
   </header>
 
-
-  <!-- OVERVIEW -->
   <section class="project-section">
     <h2>01 / Project Overview</h2>
-
-    <p>
-      This project focuses on designing a controller for a feedback system
-      using the H₂ synthesis method. The main objective is to obtain a
-      generalized system matrix in the standard M-K configuration and then
-      find a suitable controller that provides the desired closed-loop
-      performance while maintaining nominal stability.
-    </p>
-
-    <p>
-      The controller is designed for two different values of the parameter
-      ε. The closed-loop system is then simulated under square-wave and
-      sinusoidal reference inputs to compare its response.
-    </p>
+    <p>This project focuses on designing a controller for a feedback system using the H₂ synthesis method. The main objective is to obtain a generalized system matrix in the standard M-K configuration and then find a suitable controller that provides the desired closed-loop performance while maintaining nominal stability.</p>
+    <p>The controller is designed for two different values of the parameter ε. The closed-loop system is then simulated under square-wave and sinusoidal reference inputs to compare its response.</p>
   </section>
 
-
-  <!-- PROBLEM FORMULATION -->
   <section class="project-section">
     <h2>02 / Problem Formulation</h2>
-
-    <p>
-      The plant and weighting functions considered in the report are defined
-      as follows:
-    </p>
-
-    <div class="equation">
-      G(s) = (s − 10) / [(s + 1)(s + 10)]
-      <br>
-      W<sub>s</sub>(s) = 1 / (s + ε)
-      <br>
-      W<sub>u</sub>(s) = (s + 2) / (s + 10)
-    </div>
-
-    <p>
-      The weighting functions are used to define the performance requirements
-      of the control system. The parameter ε is changed to investigate its
-      effect on the controller and the closed-loop response.
-    </p>
-
+    <p>The plant and weighting functions considered in the report are defined as follows:</p>
+    <div class="equation">G(s) = (s − 10) / [(s + 1)(s + 10)]<br>W<sub>s</sub>(s) = 1 / (s + ε)<br>W<sub>u</sub>(s) = (s + 2) / (s + 10)</div>
+    <p>The weighting functions define the performance requirements of the control system. The parameter ε is changed to investigate its effect on the controller and the closed-loop response.</p>
     <h3>Generalized plant</h3>
-
-    <p>
-      The generalized plant is formed using the plant model and weighting
-      functions. The resulting system is used as the input to the H₂
-      controller synthesis procedure.
-    </p>
-
-    <div class="equation">
-      M(s) = [ W<sub>s</sub> &nbsp; −W<sub>s</sub>G
-      <br>
-      0 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; W<sub>u</sub>
-      <br>
-      1 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; −G ]
-    </div>
+    <p>The generalized plant is formed using the plant model and weighting functions. The resulting system is used as the input to the H₂ controller synthesis procedure.</p>
+    <div class="equation">M(s) = [ W<sub>s</sub> &nbsp; −W<sub>s</sub>G<br>0 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; W<sub>u</sub><br>1 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; −G ]</div>
   </section>
 
-
-  <!-- DESIGN METHOD -->
   <section class="project-section">
     <h2>03 / Controller Design Method</h2>
-
-    <p>
-      The controller is obtained using the H₂ synthesis method. Before
-      designing the controller, the report examines the required
-      stabilizability, detectability and rank conditions.
-    </p>
-
-    <p>
-      MATLAB's robust control functions are used to construct the augmented
-      plant and calculate the controller. The synthesis procedure is repeated
-      for both values of ε.
-    </p>
-
-    <div class="code-panel">
-<pre>
-G  = (s-10)/((s+1)*(s+10));
+    <p>The controller is obtained using the H₂ synthesis method. Before designing the controller, the report examines the required stabilizability, detectability and rank conditions.</p>
+    <p>MATLAB robust control functions are used to construct the augmented plant and calculate the controller. The synthesis procedure is repeated for both values of ε.</p>
+    <div class="code-panel"><pre>G  = (s-10)/((s+1)*(s+10));
 Ws = 1/(s+epsi);
 Wu = (s+2)/(s+10);
 
@@ -324,202 +71,53 @@ M = [Ws -Ws*G; 0 Wu; 1 -G];
 
 P = augw(G,Ws,Wu,[]);
 
-[K,Tzw] = h2syn(P,1,1);
-</pre>
-    </div>
+[K,Tzw] = h2syn(P,1,1);</pre></div>
   </section>
 
-
-  <!-- CASES -->
   <section class="project-section">
     <h2>04 / Controller Design Cases</h2>
-
-    <p>
-      Two design cases are considered in the report. The value of ε changes
-      the weighting function W<sub>s</sub> and consequently affects the
-      resulting controller and closed-loop behavior.
-    </p>
-
-    <table class="parameter-table">
-      <thead>
-        <tr>
-          <th>Design case</th>
-          <th>ε value</th>
-          <th>Controller design</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Case 1</td>
-          <td>0.1</td>
-          <td>H₂ synthesis</td>
-        </tr>
-        <tr>
-          <td>Case 2</td>
-          <td>0.0001</td>
-          <td>H₂ synthesis</td>
-        </tr>
-      </tbody>
-    </table>
-
+    <p>Two design cases are considered. The value of ε changes the weighting function W<sub>s</sub> and consequently affects the resulting controller and closed-loop behavior.</p>
+    <table class="parameter-table"><thead><tr><th>Design case</th><th>ε value</th><th>Controller design</th></tr></thead><tbody><tr><td>Case 1</td><td>0.1</td><td>H₂ synthesis</td></tr><tr><td>Case 2</td><td>0.0001</td><td>H₂ synthesis</td></tr></tbody></table>
     <h3>Controller for ε = 0.1</h3>
-
-    <p>
-      For the first case, the controller transfer function obtained in the
-      report is:
-    </p>
-
-    <div class="equation">
-      K(s) =
-      (−0.8931s³ − 18.76s² − 107.2s − 89.31)
-      /
-      (s⁴ + 15.06s³ + 61.83s² + 113.1s + 10.71)
-    </div>
-
+    <p>For the first case, the controller transfer function obtained in the report is:</p>
+    <div class="equation">K(s) = (−0.8931s³ − 18.76s² − 107.2s − 89.31) / (s⁴ + 15.06s³ + 61.83s² + 113.1s + 10.71)</div>
     <h3>Controller for ε = 0.0001</h3>
-
-    <p>
-      For the second case, the controller transfer function is:
-    </p>
-
-    <div class="equation">
-      K(s) =
-      (−s³ − 21s² − 120s − 99.99)
-      /
-      (s⁴ + 15.06s³ + 61.91s² + 113.1s + 0.01131)
-    </div>
+    <p>For the second case, the controller transfer function is:</p>
+    <div class="equation">K(s) = (−s³ − 21s² − 120s − 99.99) / (s⁴ + 15.06s³ + 61.91s² + 113.1s + 0.01131)</div>
   </section>
 
-
-  <!-- RESULTS EPS 0.1 -->
   <section class="project-section">
     <h2>05 / Simulation Results — ε = 0.1</h2>
-
-    <p>
-      The first controller is tested with square-wave and sinusoidal
-      reference inputs. The report compares the desired input with the
-      system output and also examines the error signal and control effort.
-    </p>
-
+    <p>The first controller is tested with square-wave and sinusoidal reference inputs. Both inputs have a period of 20 time units; the square-wave input has a 50% duty cycle. The report compares the desired input with the system output and examines the error signal and control effort.</p>
     <div class="figure-grid">
-
-      <figure class="figure-card">
-        <img src="robust-step-eps-01.png"
-             alt="Closed-loop response to a square-wave input for epsilon 0.1">
-        <figcaption>
-          Figure 1. Comparison of the reference input and system response
-          for a square-wave input.
-        </figcaption>
-      </figure>
-
-      <figure class="figure-card">
-        <img src="robust-control-effort-eps-01.png"
-             alt="Error signal and control effort for epsilon 0.1">
-        <figcaption>
-          Figure 2. Error signal and control effort under a square-wave input.
-        </figcaption>
-      </figure>
-
-      <figure class="figure-card">
-        <img src="robust-sine-eps-01.png"
-             alt="Closed-loop response to a sinusoidal input for epsilon 0.1">
-        <figcaption>
-          Figure 3. Comparison of the reference input and system response
-          for a sinusoidal input.
-        </figcaption>
-      </figure>
-
+      <figure class="figure-card"><img src="robust-step-eps-01.png" alt="Closed-loop response to square-wave input for epsilon 0.1"><figcaption>Figure 1. Reference input and system response for a square-wave input.</figcaption></figure>
+      <figure class="figure-card"><img src="robust-control-effort-eps-01.png" alt="Error signal and control effort for epsilon 0.1"><figcaption>Figure 2. Error signal and control effort under a square-wave input.</figcaption></figure>
+      <figure class="figure-card"><img src="robust-sine-eps-01.png" alt="Closed-loop response to sinusoidal input for epsilon 0.1"><figcaption>Figure 3. Reference input and system response for a sinusoidal input.</figcaption></figure>
     </div>
-
-    <p>
-      According to the report, a steady-state error of approximately 0.1
-      units can be observed in the square-wave response for this case.
-      The report also discusses the relationship between the control effort
-      and the steady-state tracking error.
-    </p>
+    <p>According to the report, a steady-state error of approximately 0.1 units can be observed in the square-wave response for this case. The report also discusses the relationship between control effort and steady-state tracking error.</p>
   </section>
 
-
-  <!-- RESULTS EPS 0.0001 -->
   <section class="project-section">
     <h2>06 / Simulation Results — ε = 0.0001</h2>
-
-    <p>
-      The controller is redesigned using the smaller ε value. The closed-loop
-      system is again tested with square-wave and sinusoidal reference inputs.
-    </p>
-
+    <p>The controller is redesigned using the smaller ε value. The closed-loop system is again tested with square-wave and sinusoidal reference inputs, both with a period of 20 time units. The square-wave input has a 50% duty cycle.</p>
     <div class="figure-grid">
-
-      <figure class="figure-card">
-        <img src="robust-step-eps-0001.png"
-             alt="Closed-loop response to a square-wave input for epsilon 0.0001">
-        <figcaption>
-          Figure 4. System response to a square-wave input for ε = 0.0001.
-        </figcaption>
-      </figure>
-
-      <figure class="figure-card">
-        <img src="robust-control-effort-eps-0001.png"
-             alt="Error signal and control effort for epsilon 0.0001">
-        <figcaption>
-          Figure 5. Error signal and control effort for ε = 0.0001.
-        </figcaption>
-      </figure>
-
-      <figure class="figure-card">
-        <img src="robust-sine-eps-0001.png"
-             alt="Closed-loop response to a sinusoidal input for epsilon 0.0001">
-        <figcaption>
-          Figure 6. System response to a sinusoidal input for ε = 0.0001.
-        </figcaption>
-      </figure>
-
+      <figure class="figure-card"><img src="robust-step-eps-0001.png" alt="Closed-loop response to square-wave input for epsilon 0.0001"><figcaption>Figure 4. System response to a square-wave input for ε = 0.0001.</figcaption></figure>
+      <figure class="figure-card"><img src="robust-control-effort-eps-0001.png" alt="Error signal and control effort for epsilon 0.0001"><figcaption>Figure 5. Error signal and control effort for ε = 0.0001.</figcaption></figure>
+      <figure class="figure-card"><img src="robust-sine-eps-0001.png" alt="Closed-loop response to sinusoidal input for epsilon 0.0001"><figcaption>Figure 6. System response to a sinusoidal input for ε = 0.0001.</figcaption></figure>
     </div>
-
-    <p>
-      The report explains that changing the output weighting function changes
-      the controller behavior. In this case, the system places more emphasis
-      on reducing the tracking error, while the control effort increases.
-    </p>
+    <p>The report explains that changing the output weighting function changes the controller behavior. In this case, the system places more emphasis on reducing the tracking error, while the control effort increases.</p>
   </section>
 
-
-  <!-- SIMULINK -->
   <section class="project-section">
     <h2>07 / Simulink Implementation</h2>
-
-    <p>
-      The closed-loop system is also implemented in Simulink. The block
-      diagram includes the reference input, summing junction, controller,
-      plant and output measurement blocks.
-    </p>
-
-    <figure class="wide-figure">
-      <img src="robust-simulink-diagram.png"
-           alt="Simulink block diagram of the closed-loop control system">
-      <figcaption>
-        Figure 7. Simulink block diagram used for closed-loop simulation.
-        The report presents the simulation configurations for the two
-        controller cases.
-      </figcaption>
-    </figure>
+    <p>The closed-loop system is also implemented in Simulink. The block diagram includes the reference input, summing junction, controller, plant and output measurement blocks.</p>
+    <figure class="wide-figure"><img src="robust-simulink-diagram.png" alt="Simulink block diagram of the closed-loop control system"><figcaption>Figure 7. Simulink block diagram used for closed-loop simulation.</figcaption></figure>
   </section>
 
-
-  <!-- MATLAB -->
   <section class="project-section">
     <h2>08 / MATLAB Implementation</h2>
-
-    <p>
-      The following MATLAB code is included in the original report.
-      The parameter ε can be set to either 0.1 or 0.0001 to perform
-      the two design cases.
-    </p>
-
-    <div class="code-panel">
-<pre>
-clear
+    <p>The following MATLAB code is included in the original report. Set ε to either 0.1 or 0.0001 to perform the two design cases.</p>
+    <div class="code-panel"><pre>clear
 clc
 
 s = tf('s');
@@ -537,54 +135,21 @@ P = augw(G,Ws,Wu,[]);
 [K,Tzw] = h2syn(P,1,1);
 
 [b,a] = ss2tf(K.A,K.B,K.C,K.D);
-Ks = tf(b,a);
-</pre>
-    </div>
-
-    <p>
-      The controller is converted from its state-space representation to
-      a transfer function for further analysis and simulation.
-    </p>
+Ks = tf(b,a);</pre></div>
   </section>
 
-
-  <!-- CONCLUSION -->
   <section class="project-section">
     <h2>09 / Conclusion</h2>
-
-    <p>
-      This project demonstrates the application of H₂ synthesis to a
-      feedback control system in the standard M-K configuration. Two
-      different values of ε are investigated, and the resulting controllers
-      are evaluated through closed-loop simulations.
-    </p>
-
-    <p>
-      The results illustrate how the choice of weighting functions affects
-      the balance between tracking performance and control effort. Both
-      square-wave and sinusoidal inputs are used to examine the system response.
-    </p>
+    <p>This project demonstrates the application of H₂ synthesis to a feedback control system in the standard M-K configuration. Two different values of ε are investigated, and the resulting controllers are evaluated through closed-loop simulations.</p>
+    <p>The results illustrate how the choice of weighting functions affects the balance between tracking performance and control effort. Both square-wave and sinusoidal inputs are used to examine the system response.</p>
   </section>
 
-
-  <!-- TOOLS -->
   <section class="project-section">
     <h2>10 / Tools and Methods</h2>
-
-    <ul>
-      <li>MATLAB</li>
-      <li>Simulink</li>
-      <li>H₂ Controller Synthesis</li>
-      <li>Generalized Plant Formulation</li>
-      <li>Closed-Loop System Simulation</li>
-      <li>Step and Sinusoidal Response Analysis</li>
-    </ul>
+    <ul><li>MATLAB</li><li>Simulink</li><li>H₂ Controller Synthesis</li><li>Generalized Plant Formulation</li><li>Closed-Loop System Simulation</li><li>Step and Sinusoidal Response Analysis</li></ul>
   </section>
 
-
   <a class="back-link" href="index.html">← Back to Home</a>
-
 </main>
-
 </body>
 </html>
