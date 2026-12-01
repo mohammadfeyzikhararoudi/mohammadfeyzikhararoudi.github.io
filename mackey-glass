@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Mohammad Feyzi Khararoudi">
+  <meta name="description" content="Academic project on nearest-neighbor clustering for Mackey–Glass nonlinear time-series forecasting.">
+  <title>Mackey–Glass Time-Series Forecasting | Mohammad Feyzi</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+  <nav class="container nav">
+    <a class="logo" href="index.html">MFK.</a>
+    <div class="nav-links">
+      <a href="index.html#research">Research</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+<main>
+<section class="hero container">
+  <p class="eyebrow">ACADEMIC PROJECT</p>
+  <h1>Mackey–Glass<br><span>Time-Series Forecasting</span></h1>
+  <h2 class="subtitle">Nearest-Neighbor Clustering · Nonlinear Dynamics</h2>
+  <p class="intro">Exploring a neighborhood-based approach to nonlinear time-series prediction using the Mackey–Glass system.</p>
+</section>
+
+<section class="section container">
+  <p class="eyebrow">01 / PROJECT OVERVIEW</p><h2>Nearest-Neighbor Clustering for Mackey–Glass Forecasting</h2>
+  <p>This academic project investigated nonlinear time-series forecasting using nearest-neighbor clustering, with the Mackey–Glass system as the case study.</p>
+</section>
+<section class="section alt"><div class="container">
+  <p class="eyebrow">02 / METHOD</p><h2>Nearest-Neighbor Clustering</h2>
+  <p>The project explored a neighborhood-based approach to time-series prediction. The general idea is to use similarity between patterns in the observed series to support forecasting.</p>
+</div></section>
+<section class="section container">
+  <p class="eyebrow">03 / PROJECT SCOPE</p><h2>Technical Focus</h2>
+  <div class="skills"><p><strong>Case study:</strong> Mackey–Glass time series</p><p><strong>Method:</strong> Nearest-neighbor clustering</p><p><strong>Research area:</strong> Nonlinear time-series forecasting</p></div>
+  <p>Specific forecasting horizons, dataset settings, and numerical performance metrics are not included here because they are not documented in the project information currently available.</p>
+</section>
+
+<section class="section container">
+  <a class="back-link" href="index.html#projects">← Back to Academic Projects</a>
+</section>
+
+</main>
+<footer>
+  <p>© <span id="year"></span> Mohammad Feyzi Khararoudi</p>
+  <p>Academic Research Portfolio</p>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
