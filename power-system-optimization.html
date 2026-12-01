@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Mohammad Feyzi Khararoudi">
+  <meta name="description" content="Three-bus power system optimization using linear programming in GAMS and quadratic optimization in MATLAB CVX.">
+  <title>Power System Optimization | Mohammad Feyzi</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+  <nav class="container nav">
+    <a class="logo" href="index.html">MFK.</a>
+    <div class="nav-links">
+      <a href="index.html#research">Research</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero container">
+  <p class="eyebrow">POWER SYSTEM OPTIMIZATION · ACADEMIC PROJECT</p>
+
+  <h1>
+    Power System<br>
+    <span>Optimization</span>
+  </h1>
+
+  <h2 class="subtitle">
+    Linear and Quadratic Programming Using GAMS and CVX
+  </h2>
+
+  <p class="intro">
+    Modeling and optimization of a three-bus power system
+    with four generators and transmission constraints.
+    The problem was formulated and solved using two
+    optimization approaches: linear programming in GAMS
+    and quadratic cost optimization in MATLAB CVX.
+  </p>
+
+  <div class="tags">
+    <span>Power Systems</span>
+    <span>GAMS</span>
+    <span>MATLAB</span>
+    <span>CVX</span>
+    <span>Linear Programming</span>
+    <span>Quadratic Programming</span>
+  </div>
+</section>
+
+
+<!-- OVERVIEW -->
+<section class="section container">
+  <p class="eyebrow">01 / PROJECT OVERVIEW</p>
+  <h2>Problem Formulation</h2>
+
+  <p>
+    The project considers a three-bus power network
+    interconnected through three transmission lines.
+    Four generators are connected to the network,
+    while electrical loads are located at the buses.
+  </p>
+
+  <p>
+    The main objective is to minimize generation costs
+    while satisfying power balance equations, generator
+    capacity limits, and transmission constraints.
+    The optimization problem is formulated using
+    a DC power flow representation, neglecting
+    reactive power.
+  </p>
+
+  <div class="skills">
+    <p><strong>Network:</strong> Three-bus system</p>
+    <p><strong>Generators:</strong> Four units (A, B, C and D)</p>
+    <p><strong>Transmission Lines:</strong> Three lines</p>
+    <p><strong>Loads:</strong> 50 MW, 60 MW and 300 MW</p>
+    <p><strong>Power Flow Model:</strong> DC Power Flow</p>
+    <p><strong>Optimization Objective:</strong> Generation cost minimization</p>
+  </div>
+</section>
+
+
+<!-- NETWORK DIAGRAM -->
+<section class="section alt">
+<div class="container">
+
+  <p class="eyebrow">02 / SYSTEM CONFIGURATION</p>
+  <h2>Three-Bus Power Network</h2>
+
+  <p>
+    The network consists of three buses connected in a
+    triangular configuration. Generators A and B are
+    connected to Bus 1, Generator C to Bus 2, and
+    Generator D to Bus 3.
+  </p>
+
+  <div class="network-diagram">
+
+    <svg viewBox="0 0 760 470"
+         role="img"
+         aria-label="Three bus power system with four generators, three transmission lines and three loads">
+
+      <!-- Transmission lines -->
+      <g fill="none" stroke="currentColor" stroke-width="3">
+        <line x1="180" y1="115" x2="580" y2="115"/>
+        <line x1="180" y1="115" x2="380" y2="350"/>
+        <line x1="580" y1="115" x2="380" y2="350"/>
+      </g>
+
+      <!-- Line labels -->
+      <g fill="currentColor" font-size="16" text-anchor="middle">
+        <text x="380" y="95">Line 1</text>
+        <text x="245" y="230" transform="rotate(49 245 230)">Line 2</text>
+        <text x="510" y="230" transform="rotate(-49 510 230)">Line 3</text>
+      </g>
+
+      <!-- Buses -->
+      <g stroke="currentColor" stroke-width="8">
+        <line x1="180" y1="88" x2="180" y2="145"/>
+        <line x1="580" y1="88" x2="580" y2="145"/>
+        <line x1="345" y1="350" x2="415" y2="350"/>
+      </g>
+
+      <!-- Bus labels -->
+      <g fill="currentColor" font-size="19" font-weight="bold">
+        <text x="180" y="65" text-anchor="middle">Bus 1</text>
+        <text x="580" y="65" text-anchor="middle">Bus 2</text>
+        <text x="380" y="385" text-anchor="middle">Bus 3</text>
+      </g>
+
+      <!-- Generators -->
+      <g fill="none" stroke="#64748b" stroke-width="2.5">
+        <circle cx="75" cy="90" r="22"/>
+        <circle cx="75" cy="155" r="22"/>
+        <circle cx="680" cy="115" r="22"/>
+        <circle cx="380" cy="425" r="22"/>
+      </g>
+
+      <g fill="currentColor" font-size="17" text-anchor="middle">
+        <text x="75" y="96">G</text>
+        <text x="75" y="161">G</text>
+        <text x="680" y="121">G</text>
+        <text x="380" y="431">G</text>
+      </g>
+
+      <g fill="currentColor" font-size="15">
+        <text x="38" y="92" text-anchor="end">A</text>
+        <text x="38" y="157" text-anchor="end">B</text>
+        <text x="715" y="120">C</text>
+        <text x="420" y="431">D</text>
+      </g>
+
+      <!-- Generator connections -->
+      <g stroke="currentColor" stroke-width="2" fill="none">
+        <path d="M97 90 L130 90 L130 115 L176 115"/>
+        <path d="M97 155 L130 155 L130 115"/>
+        <path d="M658 115 L584 115"/>
+        <path d="M380 403 L380 354"/>
+      </g>
+
+      <!-- Loads -->
+      <g stroke="#d97706" stroke-width="2" fill="none">
+        <line x1="180" y1="145" x2="180" y2="195"/>
+        <line x1="580" y1="145" x2="580" y2="195"/>
+        <line x1="380" y1="350" x2="380" y2="395"/>
+      </g>
+
+      <g fill="#d97706" font-size="17" text-anchor="middle">
+        <text x="180" y="220">50 MW</text>
+        <text x="580" y="220">60 MW</text>
+        <text x="455" y="385">300 MW</text>
+      </g>
+
+    </svg>
+
+    <p class="caption">
+      Schematic representation of the three-bus system
+      based on the project report.
+    </p>
+
+  </div>
+
+</div>
+</section>
+
+
+<!-- NETWORK DATA -->
+<section class="section container">
+
+  <p class="eyebrow">03 / NETWORK PARAMETERS</p>
+  <h2>Transmission Line Data</h2>
+
+  <div style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Line</th>
+          <th>From Bus</th>
+          <th>To Bus</th>
+          <th>Reactance</th>
+          <th>Capacity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Line 1</td>
+          <td>1</td>
+          <td>2</td>
+          <td>0.2</td>
+          <td>126</td>
+        </tr>
+        <tr>
+          <td>Line 2</td>
+          <td>1</td>
+          <td>3</td>
+          <td>0.2</td>
+          <td>126</td>
+        </tr>
+        <tr>
+          <td>Line 3</td>
+          <td>2</td>
+          <td>3</td>
+          <td>0.1</td>
+          <td>130</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="subheading">Generator Parameters</h2>
+
+  <div style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Generator</th>
+          <th>Maximum Capacity</th>
+          <th>Linear Cost Coefficient</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>A</td>
+          <td>140</td>
+          <td>10</td>
+        </tr>
+        <tr>
+          <td>B</td>
+          <td>285</td>
+          <td>20</td>
+        </tr>
+        <tr>
+          <td>C</td>
+          <td>90</td>
+          <td>14</td>
+        </tr>
+        <tr>
+          <td>D</td>
+          <td>85</td>
+          <td>15</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="caption">
+    Line and generator parameters are reproduced from
+    the original project report.
+  </p>
+
+</section>
+
+
+<!-- LINEAR PROGRAMMING -->
+<section class="section alt">
+<div class="container">
+
+  <p class="eyebrow">04 / GAMS IMPLEMENTATION</p>
+  <h2>Linear Programming Formulation</h2>
+
+  <p>
+    In the first approach, the generation cost is represented
+    by a linear objective function. The model includes
+    three equality constraints, ten inequality constraints,
+    and non-negativity conditions for the decision variables.
+  </p>
+
+  <div class="formula">
+    <p>Minimize</p>
+    <strong>
+      C = 10x₁ + 20x₂ + 14x₃ + 15x₄
+    </strong>
+    <p>
+      Subject to the network power balance equations,
+      transmission constraints, generator capacity limits,
+      and non-negativity conditions.
+    </p>
+  </div>
+
+  <h3>Implementation in GAMS</h3>
+
+  <p>
+    The optimization model was implemented in GAMS
+    by defining sets, parameters, coefficient matrices,
+    variables, and equations. The model was then solved
+    using the LP solver.
+  </p>
+
+  <div class="skills">
+    <p><strong>Model type:</strong> Linear Programming (LP)</p>
+    <p><strong>Decision variables:</strong> 7</p>
+    <p><strong>Equality constraints:</strong> 3</p>
+    <p><strong>Inequality constraints:</strong> 10</p>
+    <p><strong>Solver command:</strong> Solve plan using LP</p>
+  </div>
+
+  <div class="result-grid">
+    <article class="item">
+      <p class="tag">GAMS · LP RESULT</p>
+      <h3>58.35</h3>
+      <p>Reported optimal objective value</p>
+    </article>
+    <article class="item">
+      <p class="tag">GENERATOR VARIABLES</p>
+      <h3>1.40 / 0.95 / 0.90 / 0.85</h3>
+      <p>Reported optimal values for C1–C4</p>
+    </article>
+  </div>
+
+</div>
+</section>
+
+
+<!-- QUADRATIC OPTIMIZATION -->
+<section class="section container">
+
+  <p class="eyebrow">05 / MATLAB CVX IMPLEMENTATION</p>
+  <h2>Quadratic Cost Optimization</h2>
+
+  <p>
+    In the second approach, the generation cost is modeled
+    using quadratic terms. The optimization problem is
+    formulated in MATLAB using CVX, with linear equality
+    and inequality constraints.
+  </p>
+
+  <div class="formula">
+    <p>Minimize</p>
+    <strong>
+      Σᵢ (aᵢ + bᵢxᵢ + cᵢxᵢ²)
+    </strong>
+    <p>
+      Subject to the same equality and inequality
+      constraint matrices used in the submitted MATLAB code.
+    </p>
+  </div>
+
+  <h3>Implementation Details</h3>
+
+  <p>
+    The MATLAB implementation defines the optimization
+    variables, equality and inequality matrices, and
+    quadratic objective function within a CVX environment.
+    Dual variables are also declared for the equality
+    and inequality constraints.
+  </p>
+
+  <div class="skills">
+    <p><strong>Environment:</strong> MATLAB with CVX</p>
+    <p><strong>Model type:</strong> Convex Quadratic Programming</p>
+    <p><strong>Decision variables:</strong> 7</p>
+    <p><strong>Equality constraints:</strong> 3</p>
+    <p><strong>Inequality constraints:</strong> 10</p>
+  </div>
+
+  <div class="result-grid">
+    <article class="item">
+      <p class="tag">CVX · OPTIMAL VALUE</p>
+      <h3>648.41</h3>
+      <p>Reported optimal objective value</p>
+    </article>
+    <article class="item">
+      <p class="tag">GENERATOR VARIABLES</p>
+      <h3>1.4000 / 0.9500 / 0.9000 / 0.8500</h3>
+      <p>Reported values for the first four decision variables</p>
+    </article>
+  </div>
+
+</section>
+
+
+<!-- COMPARISON -->
+<section class="section alt">
+<div class="container">
+
+  <p class="eyebrow">06 / COMPARISON</p>
+  <h2>Optimization Approaches</h2>
+
+  <div style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>GAMS</th>
+          <th>MATLAB CVX</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Objective Function</td>
+          <td>Linear</td>
+          <td>Quadratic</td>
+        </tr>
+        <tr>
+          <td>Optimization Type</td>
+          <td>LP</td>
+          <td>Convex QP</td>
+        </tr>
+        <tr>
+          <td>Decision Variables</td>
+          <td>7</td>
+          <td>7</td>
+        </tr>
+        <tr>
+          <td>Equality Constraints</td>
+          <td>3</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>Inequality Constraints</td>
+          <td>10</td>
+          <td>10</td>
+        </tr>
+        <tr>
+          <td>Reported Objective Value</td>
+          <td>58.35</td>
+          <td>648.41</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    The two implementations use different objective
+    function formulations. Therefore, their reported
+    objective values should not be interpreted as a
+    direct performance comparison without accounting
+    for the different cost functions.
+  </p>
+
+</div>
+</section>
+
+
+<!-- CONCLUSION -->
+<section class="section container">
+
+  <p class="eyebrow">07 / CONCLUSION</p>
+  <h2>Key Takeaways</h2>
+
+  <p>
+    This project provided practical experience in
+    mathematical optimization and power system modeling.
+    A three-bus network was formulated with generation
+    and transmission constraints, and two optimization
+    approaches were implemented using GAMS and MATLAB CVX.
+  </p>
+
+  <p>
+    The work demonstrates how different objective
+    function formulations can be implemented within
+    optimization frameworks while retaining the
+    network's equality and inequality constraints.
+  </p>
+
+  <div class="tags">
+    <span>Power System Modeling</span>
+    <span>DC Power Flow</span>
+    <span>GAMS</span>
+    <span>MATLAB</span>
+    <span>CVX</span>
+    <span>Linear Programming</span>
+    <span>Quadratic Programming</span>
+  </div>
+
+</section>
+
+
+<!-- BACK LINK -->
+<section class="section container">
+  <a class="back-link" href="index.html#projects">
+    ← Back to Academic Projects
+  </a>
+</section>
+
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Mohammad Feyzi Khararoudi</p>
+  <p>Academic Research Portfolio</p>
+</footer>
+
+<script>
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
