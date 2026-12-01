@@ -5,8 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Mohammad Feyzi Khararoudi">
-  <meta name="description" content="Academic projects in nonlinear system identification, thermal-system modeling and time-series forecasting.">
+  <meta name="description" content="Academic projects in thermal system identification, state-space modeling, ARMAX, nonlinear system identification, and time-series forecasting.">
   <title>System Identification and Data-Driven Modeling | Mohammad Feyzi</title>
+
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,132 +29,265 @@
 
 <main>
 
+<!-- HERO -->
 <section class="hero container">
   <p class="eyebrow">ACADEMIC PROJECTS</p>
+
   <h1>System Identification<br><span>& Data-Driven Modeling</span></h1>
-  <h2 class="subtitle">Nonlinear Modeling · Thermal Systems · Time-Series Prediction</h2>
+
+  <h2 class="subtitle">
+    Thermal Systems · State-Space Modeling · Nonlinear System Identification
+  </h2>
+
   <p class="intro">
-    Academic work involving data-driven approaches to
-    nonlinear system identification, thermal-system modeling,
-    and time-series forecasting.
+    Academic projects focused on identifying dynamic systems
+    from input-output data, developing mathematical models,
+    and evaluating their ability to represent real system behavior.
   </p>
 </section>
 
+
+<!-- OVERVIEW -->
 <section class="section container">
   <p class="eyebrow">01 / OVERVIEW</p>
   <h2>Project Overview</h2>
 
   <p>
-    These academic projects explored data-driven methods
-    for representing dynamic systems using input-output data.
-    The work covered nonlinear system identification,
-    thermal-system modeling, and time-series prediction.
+    My academic work in system identification involved developing
+    mathematical models of dynamic systems using measured
+    input-output data. The main project focused on identifying
+    a real thermal system through experimental data and comparing
+    two black-box modeling approaches.
   </p>
 
   <p>
-    Different modeling approaches were considered,
-    including NARX, k-Nearest Neighbors (k-NN),
-    Support Vector Regression (SVR), and nearest-neighbor
-    clustering.
+    The study included data analysis, preprocessing, model
+    estimation, and validation. Additional academic projects
+    explored nonlinear input-output modeling and time-series
+    forecasting.
   </p>
 </section>
 
+
+<!-- MAIN PROJECT -->
 <section class="section alt">
   <div class="container">
-    <p class="eyebrow">02 / PROJECT TOPICS</p>
-    <h2>Selected Academic Work</h2>
 
-    <article class="project">
-      <p class="tag">THERMAL SYSTEM MODELING</p>
-      <h3>Data-Driven Identification of a Thermal System</h3>
-      <p>
-        Academic project focused on identifying and modeling
-        the behavior of a thermal system using data-driven methods.
-      </p>
-    </article>
+    <p class="eyebrow">02 / MAIN PROJECT</p>
+    <h2>Data-Driven Identification of a Thermal System</h2>
 
-    <article class="project">
-      <p class="tag">NONLINEAR SYSTEM IDENTIFICATION</p>
-      <h3>Data-Driven Nonlinear System Identification</h3>
-      <p>
-        Study of nonlinear system identification using
-        NARX, k-Nearest Neighbors (k-NN), and
-        Support Vector Regression (SVR) models.
-      </p>
-    </article>
+    <p class="tag">EXPERIMENTAL SYSTEM IDENTIFICATION</p>
 
-    <article class="project">
-      <p class="tag">TIME-SERIES FORECASTING</p>
-      <h3>Nearest-Neighbor Clustering for Mackey–Glass Forecasting</h3>
-      <p>
-        Academic work on applying nearest-neighbor clustering
-        to nonlinear time-series forecasting, using the
-        Mackey–Glass system as a case study.
-      </p>
-    </article>
+    <p>
+      This project investigated the identification of a real
+      thermal system using experimentally collected input-output
+      data. The objective was to estimate mathematical models
+      capable of reproducing the measured temperature response
+      to changes in the input voltage.
+    </p>
+
+    <h3>Experimental Setup</h3>
+
+    <p>
+      The experimental setup consisted of a 300 W lamp suspended
+      approximately two inches above a thin metal plate.
+      A thermocouple installed beneath the plate measured its
+      temperature. The lamp voltage was used as the system input,
+      while the measured temperature was considered the system output.
+    </p>
+
+    <p>
+      The input voltage was controlled through a thyristor-based
+      power amplifier. Data acquisition and experiment control
+      were performed using a computer running LabVIEW.
+    </p>
+
+    <h3>Experimental Data</h3>
+
+    <div class="skills">
+      <p><strong>System:</strong> 300 W lamp and metal plate</p>
+      <p><strong>Input:</strong> Lamp voltage</p>
+      <p><strong>Output:</strong> Measured plate temperature</p>
+      <p><strong>Sampling interval:</strong> 2 seconds</p>
+      <p><strong>Number of samples:</strong> 801</p>
+      <p><strong>Experiment duration:</strong> Approximately 27 minutes</p>
+    </div>
+
+    <h3>Data Analysis and Preprocessing</h3>
+
+    <p>
+      The measured input and output signals were first examined
+      in the time and frequency domains. The analysis indicated
+      the presence of noise, particularly at higher frequencies.
+    </p>
+
+    <p>
+      Mean removal was then applied to the experimental data
+      before model estimation. This preprocessing step was used
+      to prepare the signals for system identification.
+    </p>
+
   </div>
 </section>
 
+
+<!-- MODELING METHODS -->
 <section class="section container">
-  <p class="eyebrow">03 / METHODS</p>
-  <h2>Modeling Approaches</h2>
+  <p class="eyebrow">03 / MODELING METHODS</p>
+  <h2>Model Estimation</h2>
 
   <article class="item">
-    <h3>Nonlinear AutoRegressive Models with eXogenous Inputs (NARX)</h3>
+    <h3>Subspace State-Space Identification (4SID)</h3>
+
     <p>
-      A nonlinear input-output modeling framework
-      for representing dynamic system behavior.
+      The first model was estimated using the 4SID subspace
+      identification method. This approach was used to obtain
+      a state-space representation directly from the measured
+      input-output data.
+    </p>
+
+    <p>
+      Based on the singular-value analysis, a fourth-order
+      state-space model was selected. The estimated model
+      was subsequently examined through its step response,
+      frequency response, pole-zero locations, residual analysis,
+      and comparison with the measured output.
     </p>
   </article>
 
   <article class="item">
-    <h3>k-Nearest Neighbors (k-NN)</h3>
-    <p>
-      A data-driven approach based on similarity
-      between observations in the input space.
-    </p>
-  </article>
+    <h3>AutoRegressive Moving Average with eXogenous Input (ARMAX)</h3>
 
-  <article class="item">
-    <h3>Support Vector Regression (SVR)</h3>
     <p>
-      A regression approach considered for
-      nonlinear relationships between input and output data.
+      The second model was estimated using the ARMAX approach,
+      which represents the system output through past input
+      and output samples together with a noise model.
     </p>
-  </article>
 
-  <article class="item">
-    <h3>Nearest-Neighbor Clustering</h3>
     <p>
-      A neighborhood-based approach explored
-      for nonlinear time-series forecasting.
+      A fourth-order model was considered for the estimation.
+      Its dynamic response and validation characteristics
+      were examined using the same general evaluation
+      approach applied to the 4SID model.
     </p>
   </article>
 </section>
 
+
+<!-- RESULTS -->
 <section class="section alt">
   <div class="container">
-    <p class="eyebrow">04 / TECHNICAL TOOLS</p>
+
+    <p class="eyebrow">04 / RESULTS</p>
+    <h2>Model Validation and Comparison</h2>
+
+    <p>
+      Both identified models were compared with the measured
+      temperature output. The report's model-fit results
+      showed close agreement between the simulated and
+      experimental responses.
+    </p>
+
+    <div class="skills">
+      <p><strong>4SID model fit:</strong> 91.56%</p>
+      <p><strong>ARMAX model fit:</strong> 91.42%</p>
+    </div>
+
+    <p>
+      The validation process also included examining the
+      pole-zero locations, residual autocorrelation,
+      input-residual cross-correlation, and frequency responses.
+      The report indicated that both models provided a suitable
+      representation of the measured system behavior.
+    </p>
+
+    <h3>Comparison of Identified Models</h3>
+
+    <div class="skills">
+      <p><strong>4SID:</strong> Fourth-order state-space model</p>
+      <p><strong>ARMAX:</strong> Fourth-order input-output model</p>
+      <p><strong>Difference in fit:</strong> 0.14 percentage points</p>
+    </div>
+
+    <p>
+      The two approaches achieved very similar fit values.
+      The 4SID model showed a slightly higher fit in this
+      experiment.
+    </p>
+
+  </div>
+</section>
+
+
+<!-- OTHER PROJECTS -->
+<section class="section container">
+  <p class="eyebrow">05 / OTHER ACADEMIC PROJECTS</p>
+  <h2>Additional Modeling Work</h2>
+
+  <article class="project">
+    <p class="tag">NONLINEAR SYSTEM IDENTIFICATION</p>
+
+    <h3>Data-Driven Nonlinear System Identification</h3>
+
+    <p>
+      Academic work exploring nonlinear input-output modeling
+      using NARX (Nonlinear AutoRegressive with eXogenous inputs),
+      k-Nearest Neighbors (k-NN), and Support Vector Regression (SVR).
+    </p>
+  </article>
+
+  <article class="project">
+    <p class="tag">TIME-SERIES FORECASTING</p>
+
+    <h3>Nearest-Neighbor Clustering for Mackey–Glass Forecasting</h3>
+
+    <p>
+      Academic work on nonlinear time-series prediction,
+      using nearest-neighbor clustering to investigate
+      the forecasting behavior of the Mackey–Glass system.
+    </p>
+  </article>
+</section>
+
+
+<!-- TOOLS -->
+<section class="section alt">
+  <div class="container">
+
+    <p class="eyebrow">06 / TECHNICAL TOOLS</p>
     <h2>Tools and Skills</h2>
 
     <div class="skills">
-      <p><strong>Programming:</strong> MATLAB, Python</p>
-      <p><strong>Modeling:</strong> NARX, k-NN, SVR</p>
-      <p><strong>Research Area:</strong> System Identification</p>
-      <p><strong>Applications:</strong> Thermal Systems, Time-Series Forecasting</p>
+      <p><strong>Programming and Analysis:</strong> MATLAB, Python</p>
+      <p><strong>System Identification:</strong> 4SID, ARMAX, NARX</p>
+      <p><strong>Nonlinear Modeling:</strong> k-NN, SVR</p>
+      <p><strong>Data Analysis:</strong> Time-Domain and Frequency-Domain Analysis</p>
+      <p><strong>Model Validation:</strong> Residual Analysis, Pole-Zero Analysis, Model Fit</p>
+      <p><strong>Applications:</strong> Thermal Systems and Time-Series Forecasting</p>
     </div>
+
   </div>
 </section>
 
+
+<!-- RESEARCH CONNECTION -->
 <section class="section container">
-  <p class="eyebrow">05 / RESEARCH CONNECTION</p>
-  <h2>Research Relevance</h2>
+  <p class="eyebrow">07 / RESEARCH CONNECTION</p>
+  <h2>Relevance to Building Energy Modeling</h2>
 
   <p>
-    These projects strengthened my interest in data-driven
-    modeling and system identification, particularly their
-    potential applications in predictive modeling and
-    control of dynamic engineering systems.
+    This work provided practical experience in developing
+    mathematical models from experimental data and evaluating
+    their ability to represent the dynamic behavior of
+    physical systems.
+  </p>
+
+  <p>
+    These skills are relevant to data-driven modeling of
+    building energy systems, where measured input-output data
+    can support system identification, predictive modeling,
+    and the development of control strategies for improving
+    building performance.
   </p>
 
   <a class="back-link" href="index.html#projects">
@@ -162,6 +296,7 @@
 </section>
 
 </main>
+
 
 <footer>
   <p>© <span id="year"></span> Mohammad Feyzi Khararoudi</p>
