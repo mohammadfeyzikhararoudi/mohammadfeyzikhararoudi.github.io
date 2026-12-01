@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Mohammad Feyzi Khararoudi">
+  <meta name="description" content="Academic project exploring NARX, k-nearest neighbors, and support vector regression for nonlinear system identification.">
+  <title>Nonlinear System Identification | Mohammad Feyzi</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+  <nav class="container nav">
+    <a class="logo" href="index.html">MFK.</a>
+    <div class="nav-links">
+      <a href="index.html#research">Research</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+<main>
+<section class="hero container">
+  <p class="eyebrow">ACADEMIC PROJECT</p>
+  <h1>Nonlinear System<br><span>Identification</span></h1>
+  <h2 class="subtitle">NARX · k-NN · SVR</h2>
+  <p class="intro">Exploring data-driven methods for representing nonlinear input-output relationships in dynamic systems.</p>
+</section>
+
+<section class="section container">
+  <p class="eyebrow">01 / PROJECT OVERVIEW</p><h2>Nonlinear System Identification</h2>
+  <p>This academic project explored data-driven approaches for identifying nonlinear relationships between system inputs and outputs. The methods considered included NARX, k-Nearest Neighbors (k-NN), and Support Vector Regression (SVR).</p>
+</section>
+<section class="section alt"><div class="container">
+  <p class="eyebrow">02 / MODELING APPROACHES</p><h2>Methods Studied</h2>
+  <article class="item"><h3>Nonlinear AutoRegressive with eXogenous Inputs (NARX)</h3><p>A nonlinear input-output modeling framework that uses past input and output values to represent dynamic behavior.</p></article>
+  <article class="item"><h3>k-Nearest Neighbors (k-NN)</h3><p>A data-driven approach that estimates outputs based on similarity between observations in the input-feature space.</p></article>
+  <article class="item"><h3>Support Vector Regression (SVR)</h3><p>A regression method considered for modeling nonlinear relationships between input and output data.</p></article>
+</div></section>
+<section class="section container">
+  <p class="eyebrow">03 / TECHNICAL FOCUS</p><h2>Methods and Tools</h2>
+  <div class="skills"><p><strong>Modeling:</strong> NARX</p><p><strong>Machine Learning:</strong> k-NN, SVR</p><p><strong>Research area:</strong> Nonlinear system identification</p></div>
+  <p>Specific datasets, model configurations, and quantitative performance results are not presented here because they are not included in the project information currently available for this page.</p>
+</section>
+
+<section class="section container">
+  <a class="back-link" href="index.html#projects">← Back to Academic Projects</a>
+</section>
+
+</main>
+<footer>
+  <p>© <span id="year"></span> Mohammad Feyzi Khararoudi</p>
+  <p>Academic Research Portfolio</p>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
