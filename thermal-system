@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Mohammad Feyzi Khararoudi">
+  <meta name="description" content="Experimental thermal system identification using 4SID and ARMAX methods.">
+  <title>Thermal System Identification | Mohammad Feyzi</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+  <nav class="container nav">
+    <a class="logo" href="index.html">MFK.</a>
+    <div class="nav-links">
+      <a href="index.html#research">Research</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+<main>
+<section class="hero container">
+  <p class="eyebrow">ACADEMIC PROJECT</p>
+  <h1>Thermal System<br><span>Identification</span></h1>
+  <h2 class="subtitle">Experimental Data · 4SID · ARMAX</h2>
+  <p class="intro">Identification of a real thermal system using measured input-output data and comparison of two black-box modeling approaches.</p>
+</section>
+
+<section class="section container">
+  <p class="eyebrow">01 / PROJECT OVERVIEW</p>
+  <h2>Data-Driven Identification of a Thermal System</h2>
+  <p>This project investigated the identification of a real thermal system using experimentally collected input-output data. The objective was to estimate mathematical models capable of reproducing the measured temperature response to changes in the input voltage.</p>
+  <h3>Experimental Setup</h3>
+  <p>The experimental setup consisted of a 300 W lamp suspended approximately two inches above a thin metal plate. A thermocouple installed beneath the plate measured its temperature. Lamp voltage was used as the system input, while the measured plate temperature was the system output. A thyristor-based power amplifier controlled the lamp, and a computer running LabVIEW was used for experiment control and data acquisition.</p>
+  <h3>Experimental Data</h3>
+  <div class="skills">
+    <p><strong>System:</strong> 300 W lamp and thin metal plate</p>
+    <p><strong>Input:</strong> Lamp voltage</p>
+    <p><strong>Output:</strong> Measured plate temperature</p>
+    <p><strong>Sampling interval:</strong> 2 seconds</p>
+    <p><strong>Number of samples:</strong> 801</p>
+    <p><strong>Experiment duration:</strong> Approximately 27 minutes</p>
+  </div>
+</section>
+<section class="section alt"><div class="container">
+  <p class="eyebrow">02 / DATA ANALYSIS</p><h2>Preprocessing and Analysis</h2>
+  <p>The input and output signals were examined in the time and frequency domains. The report noted increased noise sensitivity at higher frequencies. Mean removal was applied to the measured data before model estimation.</p>
+</div></section>
+<section class="section container">
+  <p class="eyebrow">03 / MODELING METHODS</p><h2>Model Estimation</h2>
+  <article class="item"><h3>Subspace State-Space Identification (4SID)</h3>
+    <p>The 4SID subspace identification method was used to estimate a state-space representation directly from the measured input-output data. Singular-value analysis was used to select a fourth-order model. The report evaluated its step response, frequency response, pole-zero locations, residuals, and output fit.</p>
+  </article>
+  <article class="item"><h3>AutoRegressive Moving Average with eXogenous Input (ARMAX)</h3>
+    <p>An ARMAX model was estimated as a second black-box approach. A fourth-order model was considered, and its dynamic response and validation characteristics were examined.</p>
+  </article>
+</section>
+<section class="section alt"><div class="container">
+  <p class="eyebrow">04 / RESULTS</p><h2>Model Validation and Comparison</h2>
+  <p>The report compared both model outputs with the measured temperature response. The reported model-fit values were:</p>
+  <div class="skills">
+    <p><strong>4SID model fit:</strong> 91.56%</p>
+    <p><strong>ARMAX model fit:</strong> 91.42%</p>
+  </div>
+  <figure style="margin:2rem 0;text-align:center;">
+    <img src="thermal-model-comparison.png" alt="Measured thermal system output compared with 4SID and ARMAX model outputs" loading="lazy" style="display:block;width:100%;max-width:850px;height:auto;margin:0 auto;border-radius:8px;">
+    <figcaption style="margin-top:12px;font-size:0.9rem;">Comparison of measured and simulated thermal system outputs. 4SID fit: 91.56% | ARMAX fit: 91.42%.</figcaption>
+  </figure>
+  <p>The 4SID model achieved a slightly higher fit in this experiment, with a difference of 0.14 percentage points. The report also examined pole-zero locations and residual behavior as part of model validation.</p>
+</div></section>
+<section class="section container">
+  <p class="eyebrow">05 / RESEARCH CONNECTION</p><h2>Relevance to Building Energy Modeling</h2>
+  <p>This project provided practical experience in estimating mathematical models from experimental data and evaluating their ability to represent the dynamic behavior of a physical system. These skills are relevant to data-driven modeling and predictive control of building energy systems.</p>
+</section>
+
+<section class="section container">
+  <a class="back-link" href="index.html#projects">← Back to Academic Projects</a>
+</section>
+
+</main>
+<footer>
+  <p>© <span id="year"></span> Mohammad Feyzi Khararoudi</p>
+  <p>Academic Research Portfolio</p>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
