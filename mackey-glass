@@ -1,17 +1,22 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Mohammad Feyzi Khararoudi">
-  <meta name="description" content="Academic project on nearest-neighbor clustering for Mackey–Glass nonlinear time-series forecasting.">
-  <title>Mackey–Glass Time-Series Forecasting | Mohammad Feyzi</title>
+  <meta name="description" content="Mackey–Glass time-series prediction using a fuzzy inference system and subtractive clustering.">
+  <title>Mackey–Glass Time-Series Prediction | Mohammad Feyzi</title>
+
   <link rel="stylesheet" href="style.css">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 </head>
+
 <body>
+
 <header>
   <nav class="container nav">
     <a class="logo" href="index.html">MFK.</a>
@@ -22,37 +27,273 @@
     </div>
   </nav>
 </header>
+
 <main>
+
+<!-- HERO -->
 <section class="hero container">
   <p class="eyebrow">ACADEMIC PROJECT</p>
-  <h1>Mackey–Glass<br><span>Time-Series Forecasting</span></h1>
-  <h2 class="subtitle">Nearest-Neighbor Clustering · Nonlinear Dynamics</h2>
-  <p class="intro">Exploring a neighborhood-based approach to nonlinear time-series prediction using the Mackey–Glass system.</p>
+
+  <h1>
+    Mackey–Glass<br>
+    <span>Time-Series Prediction</span>
+  </h1>
+
+  <h2 class="subtitle">
+    Fuzzy Inference System · Subtractive Clustering
+  </h2>
+
+  <p class="intro">
+    Prediction of the nonlinear Mackey–Glass chaotic time series
+    using a fuzzy inference system. Subtractive clustering was
+    employed to generate fuzzy rules and investigate the trade-off
+    between prediction accuracy and model complexity.
+  </p>
 </section>
 
+
+<!-- OVERVIEW -->
 <section class="section container">
-  <p class="eyebrow">01 / PROJECT OVERVIEW</p><h2>Nearest-Neighbor Clustering for Mackey–Glass Forecasting</h2>
-  <p>This academic project investigated nonlinear time-series forecasting using nearest-neighbor clustering, with the Mackey–Glass system as the case study.</p>
-</section>
-<section class="section alt"><div class="container">
-  <p class="eyebrow">02 / METHOD</p><h2>Nearest-Neighbor Clustering</h2>
-  <p>The project explored a neighborhood-based approach to time-series prediction. The general idea is to use similarity between patterns in the observed series to support forecasting.</p>
-</div></section>
-<section class="section container">
-  <p class="eyebrow">03 / PROJECT SCOPE</p><h2>Technical Focus</h2>
-  <div class="skills"><p><strong>Case study:</strong> Mackey–Glass time series</p><p><strong>Method:</strong> Nearest-neighbor clustering</p><p><strong>Research area:</strong> Nonlinear time-series forecasting</p></div>
-  <p>Specific forecasting horizons, dataset settings, and numerical performance metrics are not included here because they are not documented in the project information currently available.</p>
+  <p class="eyebrow">01 / PROJECT OVERVIEW</p>
+
+  <h2>Fuzzy Modeling of a Chaotic Time Series</h2>
+
+  <p>
+    The objective of this project was to predict the Mackey–Glass
+    time series by training a fuzzy inference system using
+    1,200 input–output pairs.
+  </p>
+
+  <p>
+    The time-series prediction problem was formulated as a
+    nonlinear system identification task, in which available
+    time-series information was used to construct the input
+    and output data for the fuzzy model.
+  </p>
+
+  <div class="skills">
+    <p><strong>Case Study:</strong> Mackey–Glass Chaotic Time Series</p>
+    <p><strong>Model:</strong> Fuzzy Inference System (FIS)</p>
+    <p><strong>Clustering:</strong> Subtractive Clustering</p>
+    <p><strong>Training Data:</strong> 1,200 input–output pairs</p>
+    <p><strong>Implementation:</strong> MATLAB Fuzzy Logic Toolbox</p>
+  </div>
 </section>
 
+
+<!-- METHODOLOGY -->
+<section class="section alt">
+<div class="container">
+
+  <p class="eyebrow">02 / METHODOLOGY</p>
+
+  <h2>Subtractive Clustering and Fuzzy Rule Generation</h2>
+
+  <p>
+    Subtractive clustering was used to identify potential
+    cluster centers from the available data. Each selected
+    cluster center contributed to the generation of a fuzzy
+    IF–THEN rule.
+  </p>
+
+  <p>
+    Therefore, the number of identified clusters determined
+    the number of fuzzy rules in the resulting model.
+  </p>
+
+  <p>
+    The fuzzy inference structure included fuzzification,
+    an inference engine, a knowledge base, and defuzzification.
+    Gaussian membership functions were used, with a product
+    operation for rule combination and a mean-of-centers
+    defuzzification approach.
+  </p>
+
+  <figure class="project-figure">
+    <img
+      src="mackey-membership-functions.png"
+      alt="Membership functions of the fuzzy model"
+      loading="lazy"
+    >
+    <figcaption>
+      Membership functions obtained for the first simulation
+      with 69 fuzzy rules.
+    </figcaption>
+  </figure>
+
+</div>
+</section>
+
+
+<!-- RESULTS -->
 <section class="section container">
-  <a class="back-link" href="index.html#projects">← Back to Academic Projects</a>
+
+  <p class="eyebrow">03 / SIMULATION RESULTS</p>
+
+  <h2>Effect of Cluster Influence Range</h2>
+
+  <p>
+    Two simulations were performed using different cluster
+    influence ranges to investigate their effects on the
+    number of fuzzy rules, prediction results, and model
+    complexity.
+  </p>
+
+  <div class="result-grid">
+
+    <article class="item">
+      <p class="tag">FIRST SIMULATION</p>
+
+      <h3>Influence Range: 0.1</h3>
+
+      <p><strong>69 clusters / 69 fuzzy rules</strong></p>
+
+      <p>
+        The first configuration generated a relatively compact
+        fuzzy rule base. According to the report, reducing
+        the number of rules simplified the model but resulted
+        in a noticeable reduction in prediction accuracy.
+      </p>
+    </article>
+
+    <article class="item">
+      <p class="tag">SECOND SIMULATION</p>
+
+      <h3>Influence Range: 0.02</h3>
+
+      <p><strong>207 clusters / 207 fuzzy rules</strong></p>
+
+      <p>
+        The smaller influence range generated a larger
+        number of clusters and fuzzy rules. The simulation
+        showed improved prediction accuracy, accompanied
+        by increased computational effort and model complexity.
+      </p>
+    </article>
+
+  </div>
+
+
+  <figure class="project-figure">
+    <img
+      src="mackey-fis-comparison-range-01.png"
+      alt="Mackey Glass time series and fuzzy prediction with influence range 0.1"
+      loading="lazy"
+    >
+    <figcaption>
+      First simulation: comparison between the Mackey–Glass
+      time series and FIS prediction using an influence range
+      of 0.1.
+    </figcaption>
+  </figure>
+
+
+  <figure class="project-figure">
+    <img
+      src="mackey-fis-error-range-01.png"
+      alt="Prediction and simulation error for the first fuzzy model"
+      loading="lazy"
+    >
+    <figcaption>
+      First simulation: fuzzy model prediction and corresponding
+      simulation error.
+    </figcaption>
+  </figure>
+
+
+  <figure class="project-figure">
+    <img
+      src="mackey-fis-comparison-range-002.png"
+      alt="Mackey Glass time series and fuzzy prediction with influence range 0.02"
+      loading="lazy"
+    >
+    <figcaption>
+      Second simulation: comparison between the Mackey–Glass
+      time series and FIS prediction using an influence range
+      of 0.02.
+    </figcaption>
+  </figure>
+
+</section>
+
+
+<!-- CONCLUSION -->
+<section class="section alt">
+<div class="container">
+
+  <p class="eyebrow">04 / CONCLUSION</p>
+
+  <h2>Accuracy–Complexity Trade-off</h2>
+
+  <p>
+    The simulation results illustrate the relationship
+    between the cluster influence range, the number of
+    generated fuzzy rules, and prediction performance.
+  </p>
+
+  <p>
+    An influence range of 0.1 resulted in 69 fuzzy rules,
+    whereas reducing the range to 0.02 increased the
+    number of rules to 207.
+  </p>
+
+  <p>
+    According to the project results, the larger rule base
+    improved prediction accuracy but required more
+    computational effort and increased the complexity
+    of the fuzzy model.
+  </p>
+
+</div>
+</section>
+
+
+<!-- IMPLEMENTATION -->
+<section class="section container">
+
+  <p class="eyebrow">05 / IMPLEMENTATION</p>
+
+  <h2>MATLAB Implementation</h2>
+
+  <p>
+    The project was implemented in MATLAB using functions
+    from the Fuzzy Logic Toolbox. The workflow included
+    cluster identification, fuzzy inference system
+    generation, rule extraction, output evaluation,
+    and visualization.
+  </p>
+
+  <div class="tags">
+    <span>MATLAB</span>
+    <span>Fuzzy Logic</span>
+    <span>Subtractive Clustering</span>
+    <span>System Identification</span>
+    <span>Time-Series Prediction</span>
+    <span>Nonlinear Systems</span>
+  </div>
+
+</section>
+
+
+<!-- BACK LINK -->
+<section class="section container">
+  <a class="back-link" href="index.html#projects">
+    ← Back to Academic Projects
+  </a>
 </section>
 
 </main>
+
+
 <footer>
   <p>© <span id="year"></span> Mohammad Feyzi Khararoudi</p>
   <p>Academic Research Portfolio</p>
 </footer>
-<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+<script>
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
 </body>
 </html>
